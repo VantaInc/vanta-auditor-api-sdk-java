@@ -82,3 +82,7 @@ actions:
         description: Vanta (Commercial)
       - url: https://api.vanta-gov.com/v1
         description: Vanta Gov (FedRAMP)
+
+  - target: "$.paths[*]['get','put','post','delete','options','head','patch','trace']"
+    update:
+      x-speakeasy-timeout: 30000
