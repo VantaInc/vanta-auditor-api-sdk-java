@@ -1,0 +1,22 @@
+.speakeasy/gen.yaml
+  s_99c5513ced534d::t_7cde7fa6f3d55c 48
+.speakeasy/speakeasy-modifications-overlay.yaml
+  s_99c5513ced534d::t_927f5e5391f0f3 88
+  s_99c5513ced534d::t_7cde7fa6f3d55c 85-87
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "80d97a1a6983720b01f6dd3f749f1913cd754ffd",
+  "prompts": {},
+  "sessions": {
+    "s_99c5513ced534d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2321b-4969-7552-9962-7ab3d257dc5a",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Victor Noventa <victor@bitcomplete.io>"
+    }
+  }
+}
