@@ -5,15 +5,15 @@ management:
   docVersion: 1.0.0
   speakeasyVersion: 1.811.0
   generationVersion: 2.968.1
-  releaseVersion: 0.8.10
-  configChecksum: c9665bc1db478a6d267f5b90b5df827d
+  releaseVersion: 0.8.11
+  configChecksum: ecb1ee7d46bc63cbf3b7bc64933afe1b
   repoURL: https://github.com/VantaInc/vanta-auditor-api-sdk-java.git
   installationURL: https://github.com/VantaInc/vanta-auditor-api-sdk-java
   published: true
 persistentEdits:
-  generation_id: 3123623e-3efb-4cb2-bce3-078b0acffff8
-  pristine_commit_hash: 94442c819daf1ae4aba07d79928aa3d700ac5a9f
-  pristine_tree_hash: cafdaf2444a086bbb3962e4a2d5b26cdda65d333
+  generation_id: 7a881d35-1412-469d-bb50-ed49b1770bf9
+  pristine_commit_hash: dd387568d5f56b7ab4e92189fe0dba9480dcb185
+  pristine_tree_hash: 2230a301f35994c1e9689bbe9226ec8f5981f1d3
 features:
   java:
     additionalDependencies: 0.1.0
@@ -1752,8 +1752,8 @@ trackedFiles:
     pristine_git_object: de7d1b163d5926363b94e775645373b750f65b30
   gradle.properties:
     id: 2afbb999f001
-    last_write_checksum: sha1:e5886b604ee8c122dd503c7de1f16400ce7b8f02
-    pristine_git_object: f6a76e94931f9f7566be034059a054021788b82a
+    last_write_checksum: sha1:6726931754d6b346445ae3b599d1ebbe8fa011e5
+    pristine_git_object: 3f5ba146180425f415b103a69b5f51d43ba611fe
   gradle/wrapper/gradle-wrapper.jar:
     id: ec27dae6e852
     last_write_checksum: sha1:f725fb1467084142d74fd7cd8eab691ab3442611
@@ -1800,8 +1800,8 @@ trackedFiles:
     pristine_git_object: 6fe780087aca3543d948afe54debe725654bf3a3
   src/main/java/com/vanta/vanta_auditor_api/SDKConfiguration.java:
     id: ce55360c720c
-    last_write_checksum: sha1:62b7477703535fdeaff9104a54d4665d5fad97a5
-    pristine_git_object: 642a363dd03bbabdca97a8e02469d807047643cf
+    last_write_checksum: sha1:ef40056b9cc60e14fbb73b4b2b6f5c29f6c35d17
+    pristine_git_object: c875295fee4f08910f1e55cfa1d6004d93d37927
   src/main/java/com/vanta/vanta_auditor_api/SecuritySource.java:
     id: 18c0da44b51f
     last_write_checksum: sha1:55dc5f4240c7317c9a5a4080b6e17dc1b6fdd403
@@ -5407,10 +5407,6 @@ examples:
           application/json: {"results": {"data": [{"resourceId": "6890e473dce1da5d8406f700", "resourceType": "OktaUser", "rawJson": {"id": "6890e473dce1da5d8406f700", "status": "ACTIVE"}, "dataTooLarge": false}], "pageInfo": {"endCursor": "eyJzbmFwc2hvdElkIjoiNjg5MGU0NzNkY2UxZGE1ZDg0MDZmNzAzIiwiaW5kZXgiOjB9", "hasNextPage": true, "hasPreviousPage": false, "startCursor": "eyJzbmFwc2hvdElkIjoiNjg5MGU0NzNkY2UxZGE1ZDg0MDZmNzAzIiwiaW5kZXgiOjB9"}}}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: |
-  ## Java SDK Changes:
-  * `vanta.audits.listInformationRequestTestSnapshotRawData()`: **Added**
-  * `vanta.audits.getInformationRequestTestSnapshotEvidenceDetail()`:  `response.rawTestData` **Deprecated**
 generatedFiles:
   - .gitattributes
   - USAGE.md

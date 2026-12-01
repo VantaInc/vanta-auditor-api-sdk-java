@@ -14,7 +14,7 @@ targets:
         sourceRevisionDigest: sha256:9f99cee49006ad9b25a69186f404595f377ac38551b204b98c198b00d0b38bdf
         sourceBlobDigest: sha256:5e135a35c0d2d1c996d31fcfff48913f1a492490f2b8008fd75c0543d286b6c4
         codeSamplesNamespace: conduct-an-audit-java-code-samples
-        codeSamplesRevisionDigest: sha256:363300dd2c69c13a56ed34c09af4749e10d2a22cbb35c9dbf6101bbc3bf4047e
+        codeSamplesRevisionDigest: sha256:a67bd1b1cfbe46f12cf335adacea808643edff029d3d384d6b93279907fedb7f
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: pinned
