@@ -2,8 +2,8 @@ speakeasyVersion: 1.811.0
 sources:
     Conduct an audit:
         sourceNamespace: conduct-an-audit
-        sourceRevisionDigest: sha256:9f99cee49006ad9b25a69186f404595f377ac38551b204b98c198b00d0b38bdf
-        sourceBlobDigest: sha256:5e135a35c0d2d1c996d31fcfff48913f1a492490f2b8008fd75c0543d286b6c4
+        sourceRevisionDigest: sha256:44fc82bb43d10b87da5fe44d7c2b3107c05db38087ac9d89e39264fdccdd76f7
+        sourceBlobDigest: sha256:29ac6383167348ef24b290324c164a058e647cb704b89220a6992a5c6de4e1fb
         tags:
             - latest
             - 1.0.0
@@ -11,10 +11,10 @@ targets:
     vanta:
         source: Conduct an audit
         sourceNamespace: conduct-an-audit
-        sourceRevisionDigest: sha256:9f99cee49006ad9b25a69186f404595f377ac38551b204b98c198b00d0b38bdf
-        sourceBlobDigest: sha256:5e135a35c0d2d1c996d31fcfff48913f1a492490f2b8008fd75c0543d286b6c4
+        sourceRevisionDigest: sha256:44fc82bb43d10b87da5fe44d7c2b3107c05db38087ac9d89e39264fdccdd76f7
+        sourceBlobDigest: sha256:29ac6383167348ef24b290324c164a058e647cb704b89220a6992a5c6de4e1fb
         codeSamplesNamespace: conduct-an-audit-java-code-samples
-        codeSamplesRevisionDigest: sha256:363300dd2c69c13a56ed34c09af4749e10d2a22cbb35c9dbf6101bbc3bf4047e
+        codeSamplesRevisionDigest: sha256:fff3acc6f901a803ecae7242916ae98e84bf08a8634bf2bbdf035aa3485be329
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: pinned

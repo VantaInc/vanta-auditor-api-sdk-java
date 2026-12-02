@@ -58,7 +58,7 @@ public class DeleteInformationRequestAuditorFile {
             this.securitySource = this.sdkConfiguration.securitySource();
             options
                     .ifPresent(o -> o.validate(List.of(Options.Option.TIMEOUT)));
-            this.timeout = options.flatMap(Options::timeout).or(sdkConfiguration::timeout);
+            this.timeout = options.flatMap(Options::timeout).or(sdkConfiguration::timeout).or(() -> Optional.of(Duration.ofMillis(30000)));
             this.client = this.sdkConfiguration.client();
         }
 
