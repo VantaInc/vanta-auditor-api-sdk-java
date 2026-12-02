@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f42d74f5-5725-46fa-b13c-649b7ef895c3
 management:
-  docChecksum: b200a5263c94243e7021bd6e796ed714
+  docChecksum: aa88ca39ec3364f0e695448dbf85ab55
   docVersion: 1.0.0
   speakeasyVersion: 1.811.0
   generationVersion: 2.968.1
-  releaseVersion: 0.8.10
-  configChecksum: c9665bc1db478a6d267f5b90b5df827d
+  releaseVersion: 0.9.0
+  configChecksum: 91475fa351972bf20adb7817ae0edc0e
   repoURL: https://github.com/VantaInc/vanta-auditor-api-sdk-java.git
   installationURL: https://github.com/VantaInc/vanta-auditor-api-sdk-java
   published: true
 persistentEdits:
-  generation_id: 3123623e-3efb-4cb2-bce3-078b0acffff8
-  pristine_commit_hash: 94442c819daf1ae4aba07d79928aa3d700ac5a9f
-  pristine_tree_hash: cafdaf2444a086bbb3962e4a2d5b26cdda65d333
+  generation_id: f0b57ade-9624-4f27-970e-67211171ea25
+  pristine_commit_hash: e7f1e23db70eaceb0e19647805fa063991c7fc6e
+  pristine_tree_hash: 4f9e0b96293aad3ec81cd62a2e77f355b2dd594f
 features:
   java:
     additionalDependencies: 0.1.0
@@ -27,6 +27,7 @@ features:
     globalServerURLs: 2.83.1
     nameOverrides: 2.81.5
     nullables: 0.1.1
+    operationTimeout: 0.2.0
     sdkHooks: 1.2.0
     unions: 0.3.10
 trackedFiles:
@@ -1752,8 +1753,8 @@ trackedFiles:
     pristine_git_object: de7d1b163d5926363b94e775645373b750f65b30
   gradle.properties:
     id: 2afbb999f001
-    last_write_checksum: sha1:e5886b604ee8c122dd503c7de1f16400ce7b8f02
-    pristine_git_object: f6a76e94931f9f7566be034059a054021788b82a
+    last_write_checksum: sha1:fa0675f344a2d112a4e9341785a339a6e15b70c3
+    pristine_git_object: 85b92a5e39b55cb8ee33561703c92a33bfa051a9
   gradle/wrapper/gradle-wrapper.jar:
     id: ec27dae6e852
     last_write_checksum: sha1:f725fb1467084142d74fd7cd8eab691ab3442611
@@ -1800,8 +1801,8 @@ trackedFiles:
     pristine_git_object: 6fe780087aca3543d948afe54debe725654bf3a3
   src/main/java/com/vanta/vanta_auditor_api/SDKConfiguration.java:
     id: ce55360c720c
-    last_write_checksum: sha1:62b7477703535fdeaff9104a54d4665d5fad97a5
-    pristine_git_object: 642a363dd03bbabdca97a8e02469d807047643cf
+    last_write_checksum: sha1:a324e415ac85ff653016b1a7394f18b79588bb14
+    pristine_git_object: a6dde0bfd97fb8abd64e17df740b944b606e388f
   src/main/java/com/vanta/vanta_auditor_api/SecuritySource.java:
     id: 18c0da44b51f
     last_write_checksum: sha1:55dc5f4240c7317c9a5a4080b6e17dc1b6fdd403
@@ -4268,256 +4269,256 @@ trackedFiles:
     pristine_git_object: 25b4703e2930d4cd7ff81502551d39149542029a
   src/main/java/com/vanta/vanta_auditor_api/operations/AcceptInformationRequestEvidence.java:
     id: 4a9f7e82f7bd
-    last_write_checksum: sha1:26f84d462b892562400f2d9bf77ae4904b1f0335
-    pristine_git_object: ff0062d8f7c218e37bf592357e259490a9e7529f
+    last_write_checksum: sha1:bd2206a2a01b3d3480341d0fcf91f641e381e001
+    pristine_git_object: 6a0d6df04258a9a1def8e93ac8a4d98b7887a913
   src/main/java/com/vanta/vanta_auditor_api/operations/CreateAuditor.java:
     id: d2c42ce9e9c6
-    last_write_checksum: sha1:7c74b937c077aa2c7895b7c1c816117ad70d66d3
-    pristine_git_object: 2aecf1b75fe5641a62333c902b9f7a69339affb6
+    last_write_checksum: sha1:7b52a7966aeef464b1bbcf67921af8e60a227d93
+    pristine_git_object: eba736b4018276e424fed9ec7448d6892a821fcf
   src/main/java/com/vanta/vanta_auditor_api/operations/CreateCommentForAuditEvidence.java:
     id: 59f0a9ee3224
-    last_write_checksum: sha1:8591f6d1008f9ae28ee4ac81a31a057f97dfd401
-    pristine_git_object: 37527a3e49568e9bab7725631c4fc4f64e9f8d05
+    last_write_checksum: sha1:2849e3880fa5fb982d10147b2f34a9db5dfcbb4b
+    pristine_git_object: 4f309958c6bf771bdc4af86c1b666051027c0184
   src/main/java/com/vanta/vanta_auditor_api/operations/CreateCommentForControl.java:
     id: a6ed21225d52
-    last_write_checksum: sha1:ab3f3b4ed5d9915e146868576f8721d607bf76a3
-    pristine_git_object: a23d1a60a3fc3a5c6ec7cf4513f6e2fa9e8bb42b
+    last_write_checksum: sha1:e796735d90ab2d584eadde7ff7f122d11cffb07e
+    pristine_git_object: 01a0b0afb5cf4ecae2b0a5e9c6dea4c9e3f684f2
   src/main/java/com/vanta/vanta_auditor_api/operations/CreateCommentForInformationRequest.java:
     id: 7c76fc19092d
-    last_write_checksum: sha1:eb966904601add08a6422467008e15d67ce7b964
-    pristine_git_object: 38a7068748b2acda8550f13cdf8aaa0589f9dd91
+    last_write_checksum: sha1:12ba28a9bf729c528b99ba85827b196e1e2e7346
+    pristine_git_object: c35dc06af68911930483fd939252cb8d18ed5ea7
   src/main/java/com/vanta/vanta_auditor_api/operations/CreateCustomControl.java:
     id: 7dbd2b37c626
-    last_write_checksum: sha1:2147049c2ffd560a7e9d3bcd52709a6e7aefd914
-    pristine_git_object: ac28cd0a2c8f1834c2787bbd65876abd0bec4375
+    last_write_checksum: sha1:c6d2cb89aff729004dfe02c29067cf70e995e576
+    pristine_git_object: a6c6f3ab7400bd39e853a43335ae109bcba543b0
   src/main/java/com/vanta/vanta_auditor_api/operations/CreateCustomEvidenceRequest.java:
     id: 746ef478d8b0
-    last_write_checksum: sha1:3c183fd4f80d528ddd738e9efd83e87dab39f300
-    pristine_git_object: 4f4389f1efe974e3fd43bce607342458890d9df5
+    last_write_checksum: sha1:ef802d81c830125470745874c78ea5a419d49b28
+    pristine_git_object: db8fa8b6fc588276c21a76a34d24c0cd56bf7177
   src/main/java/com/vanta/vanta_auditor_api/operations/CreateInformationRequest.java:
     id: 3c6a5b4b0d64
-    last_write_checksum: sha1:13ecc152c619550b159e878abc28688fcd1938bc
-    pristine_git_object: 19e9f40f16b3867ed4c4a3a3fcd64db6b15406fe
+    last_write_checksum: sha1:579b2af64ab91c821b78391799c6cbac9cdcedb5
+    pristine_git_object: 68817828228eab6a9de7295838b8a9d8d2e2153e
   src/main/java/com/vanta/vanta_auditor_api/operations/DeleteCommentForControl.java:
     id: 2b9b5e953357
-    last_write_checksum: sha1:c298f16232a632f00bebf670614e2d260b9868ed
-    pristine_git_object: 1b4bd666da3c9c5601f04d03335b092fdd68bce7
+    last_write_checksum: sha1:48ba76c8bd4343fb74f16fbb08f452c8ca6aa781
+    pristine_git_object: f49a3068ce1cc9c8ea6aa8fd4038b603867c544a
   src/main/java/com/vanta/vanta_auditor_api/operations/DeleteCommentForInformationRequest.java:
     id: 0c85e2e17105
-    last_write_checksum: sha1:b43a7dd623345a39f64c0754fc012f420bb55831
-    pristine_git_object: dd458149f9b871bd5b87af64e2249f71512f8d00
+    last_write_checksum: sha1:b524d1467b13dd982a0a9a28ee8987f1090e7296
+    pristine_git_object: 804f73d1542b68b777841b013a7760049174fe5f
   src/main/java/com/vanta/vanta_auditor_api/operations/DeleteInformationRequest.java:
     id: b730158b35bd
-    last_write_checksum: sha1:4551129c2da9edb4943cac363b4fffc33fc0562c
-    pristine_git_object: a46acbb1d8a106f23a25586e745301dd4f95c453
+    last_write_checksum: sha1:42a670dfbec70f0f5ee15889393c663023fc10f9
+    pristine_git_object: 2f9959de9bda1e3fbe3393ed289d5967281b415d
   src/main/java/com/vanta/vanta_auditor_api/operations/DeleteInformationRequestAuditorFile.java:
     id: a69059d0165f
-    last_write_checksum: sha1:028ef4fa6576b8dd8d0cd047b29b622cffd27f51
-    pristine_git_object: 05d93d46255e025170b3e73f840911d0515b1133
+    last_write_checksum: sha1:0ac3feb566219bb883633c97d3ba129488831144
+    pristine_git_object: b11cddefbe37f9bc249fe44f4b5e373bee42f91f
   src/main/java/com/vanta/vanta_auditor_api/operations/Duplicate.java:
     id: 2c974bf794b7
-    last_write_checksum: sha1:287993b26f5d74a33b9fba20a3f8282ac71588b6
-    pristine_git_object: daf4e1b7f819f3ce79e57333ef15f87ce8da8cf4
+    last_write_checksum: sha1:256512a12ae0c0c8ccc75342608ef7aa0b9b4eb7
+    pristine_git_object: 98fa63090ed598f0f502ff5079fd805cd6543bf5
   src/main/java/com/vanta/vanta_auditor_api/operations/FinalizeInformationRequestAuditorFileUpload.java:
     id: 6584a3f49150
-    last_write_checksum: sha1:820a4faf15023846ba23bcbb11687adefd9203a9
-    pristine_git_object: 42f5fb23e773043d31c6dd48ffd1f8ebff009e80
+    last_write_checksum: sha1:e3a0fcbe8997ea6ecbce69afc1b3f380c5e3525d
+    pristine_git_object: 4379b6c8a79455943118410beb6348a4ea84fd9d
   src/main/java/com/vanta/vanta_auditor_api/operations/FlagInformationRequestEvidence.java:
     id: cc52e70652bf
-    last_write_checksum: sha1:faa940b3aef0fde5263725f458575c6fcb683b79
-    pristine_git_object: 9b51007e80dd5777987a3ee2db92965dc0c81e25
+    last_write_checksum: sha1:e10014e2e92a9e04d6d270f15ac7f9c0107c4dcf
+    pristine_git_object: 6e614130a97757c9a77a566e0c6da9db6c9024d6
   src/main/java/com/vanta/vanta_auditor_api/operations/GetAudit.java:
     id: 655c2fce8905
-    last_write_checksum: sha1:0c566b4e9e5b0575074c3cd3c58047c259d788aa
-    pristine_git_object: 26dc4fd5f14ce657a503a218a4d8a64d61a259e1
+    last_write_checksum: sha1:feece6a9bada9117d42d79a97192fea8b3e24be4
+    pristine_git_object: 6626dc733e575ef74e1a301371c324b35d43819e
   src/main/java/com/vanta/vanta_auditor_api/operations/GetAuditEvidence.java:
     id: ebde2e901e73
-    last_write_checksum: sha1:423b1881eea1144fbced6ad035e40bc1dfe50a34
-    pristine_git_object: 309a4216e680df6cb8c902eb84e23a85dccadcf5
+    last_write_checksum: sha1:e2b06c049fc39b65028c43b96113044ca17a62ed
+    pristine_git_object: 5efe11febc3ac3035c09e75989b75831c3b377f2
   src/main/java/com/vanta/vanta_auditor_api/operations/GetAuditEvidenceComment.java:
     id: 8461520546b1
-    last_write_checksum: sha1:1cd239b1a2f3f7986450749827343969de53d655
-    pristine_git_object: 0500f6b5baecfd8d41986524b93eeb1b1dd960cc
+    last_write_checksum: sha1:a4a1d39153389fb95389abb6dd48d623167c8318
+    pristine_git_object: d18279b8b48e16dd2bb33ca527dad3922e666332
   src/main/java/com/vanta/vanta_auditor_api/operations/GetCommentForInformationRequest.java:
     id: e4552b2ebf7b
-    last_write_checksum: sha1:27559f6bcade54f25debada3072388a02c986794
-    pristine_git_object: a716e2acd12854d20455a60474bcd0a0aa6b83f6
+    last_write_checksum: sha1:05e126c20d8c434affdc70c2c39f9c51c613cf6e
+    pristine_git_object: 12bc3b13cf4704e2e85824bafaea5ad126c22095
   src/main/java/com/vanta/vanta_auditor_api/operations/GetFrameworkCodes.java:
     id: 0f2e701ca982
-    last_write_checksum: sha1:0a024176ba0050b71a5ae1d62a99c5efb77d1a93
-    pristine_git_object: 69c99b10be13d54963e2351c11cb39ae8a13e758
+    last_write_checksum: sha1:4f59d9db00adc62fa678a2f38e08759cf9631303
+    pristine_git_object: c2ea42eea04ef5f6c3d0b9358cf28ddf6a9c495b
   src/main/java/com/vanta/vanta_auditor_api/operations/GetInformationRequest.java:
     id: 5b8e7a91bf60
-    last_write_checksum: sha1:d4db2d490458787d69f63346b83436ec446de0cc
-    pristine_git_object: 33df3968d7519d09f75ef15310cd5ef613e4be03
+    last_write_checksum: sha1:ac3f2aca8d76f7977fa6e1b89893754575c588b1
+    pristine_git_object: 7c580d98b6dd94af6b49ac12ea738d232b286478
   src/main/java/com/vanta/vanta_auditor_api/operations/GetInformationRequestEvidence.java:
     id: 0815b3752013
-    last_write_checksum: sha1:eae54ab556fb3fd9637dcb1c0988b14c5584ccf8
-    pristine_git_object: 7f39d3c8754da22371538750cdcd5777dc58b55a
+    last_write_checksum: sha1:cd198721737ead111f74ab0f826e66f2af44fb8a
+    pristine_git_object: a9ed819de6b8aa424a1cbffe8ec19846552068bb
   src/main/java/com/vanta/vanta_auditor_api/operations/GetInformationRequestTestSnapshotEvidenceDetail.java:
     id: daee43a58943
-    last_write_checksum: sha1:4e84dbef684707f177f1ed6d1ddcb7b01ce86918
-    pristine_git_object: 7ae4c91fe7a7c9b4e0bc797d4c1816b630e05766
+    last_write_checksum: sha1:25f5f054a904217a7e729e29233305a1d04396a2
+    pristine_git_object: 0160e3592750999676633b94913cb184494f606b
   src/main/java/com/vanta/vanta_auditor_api/operations/GetOrganizationInformation.java:
     id: d13b45160c9b
-    last_write_checksum: sha1:95ad6ec94acc363749bb9559a29f4ba9d2e64cf3
-    pristine_git_object: 4da6725cc4f822e132b37b4673ad54228b8ee403
+    last_write_checksum: sha1:7921486d8980b7696d5832651752922882c46ab9
+    pristine_git_object: 000d9ff3c40ada706ccbb2c753cb5d1f833a9f5b
   src/main/java/com/vanta/vanta_auditor_api/operations/GetOrganizationNotifications.java:
     id: 9e2bb45645c3
-    last_write_checksum: sha1:653600bebf27b9550273c8e97c6d6b6315feecb9
-    pristine_git_object: 3d248f4a48429dfc1f81fd876a310e5e439ce89b
+    last_write_checksum: sha1:9370fa09e3d0989a01f31799ec391b93d74ffbcb
+    pristine_git_object: 084a61b23cf65d340f0baf82a606f22715ac99dc
   src/main/java/com/vanta/vanta_auditor_api/operations/GetVulnerableAssets.java:
     id: 70137ff4772a
-    last_write_checksum: sha1:735002644582a8df5192407ca2b133b5cce73341
-    pristine_git_object: 5664ad93443b6f083289848105bafc5e671a8a9a
+    last_write_checksum: sha1:22607bff4267a3ec5180bf2977a77abd9780dc10
+    pristine_git_object: f1fa3f67527c2546230b0e862bc8bc6950820faf
   src/main/java/com/vanta/vanta_auditor_api/operations/InitiateInformationRequestAuditorFileUpload.java:
     id: 8b340b4a6e98
-    last_write_checksum: sha1:5d61f81ff0eaf9877c5fcb28a4b24916aaaf6e71
-    pristine_git_object: 3dba382a38d7f3602d3465a6e8c5930262d907ab
+    last_write_checksum: sha1:de85851d32496458262378b3607f491f8935166c
+    pristine_git_object: 85e20fc08b1eb99e19b8f3858c1bc2e9f62d9b85
   src/main/java/com/vanta/vanta_auditor_api/operations/ListAccountAccessServices.java:
     id: ad7f41c1742b
-    last_write_checksum: sha1:48306a7089bf34070c5bc8fb8b2d68634ad5576e
-    pristine_git_object: 7b90cafd97f0d73b908eb982b4747cf5f716994a
+    last_write_checksum: sha1:ed3cb3a7f25ee4bb6cd75d556d13f1db39d00e16
+    pristine_git_object: 01f61beee7f1c418625fc686be2541080d1fe8ad
   src/main/java/com/vanta/vanta_auditor_api/operations/ListAuditComments.java:
     id: 5e4f45941077
-    last_write_checksum: sha1:6a5541258625df77702eaf24db7fb239c1f2f6fd
-    pristine_git_object: 624d23a5b42ffb84eb1d4b4d7f0102ec85df1fe5
+    last_write_checksum: sha1:15f27f45cbf8bedc0fb86559eed3d539df60893e
+    pristine_git_object: fedb3328578ba7981b2c035fdddfa673d3d9ba85
   src/main/java/com/vanta/vanta_auditor_api/operations/ListAuditControls.java:
     id: ff7b21959e78
-    last_write_checksum: sha1:5dc675728acf800676b719492977b45d9a9d8aa8
-    pristine_git_object: 343db7afd10a02c6fc09663de50d31aa8ce8a736
+    last_write_checksum: sha1:3d710f4fb6704199936c142b40ba6b1d4203342b
+    pristine_git_object: eb790d75d460e041e9f88bffc9037dd052ac696c
   src/main/java/com/vanta/vanta_auditor_api/operations/ListAuditEvidence.java:
     id: a8a9be2b07a2
-    last_write_checksum: sha1:c882ae559ec99f734a69298c1c0c7a02dd7b448f
-    pristine_git_object: b3f7f8932262d976a8673deb1e98cf7d36a3090f
+    last_write_checksum: sha1:8c116ffeeb1af5c696563d2bec59a9f013f993f5
+    pristine_git_object: d1e24bedd9d55a7baa238ee8935f1a553eac07d0
   src/main/java/com/vanta/vanta_auditor_api/operations/ListAuditEvidenceUrls.java:
     id: d5697653c3a2
-    last_write_checksum: sha1:034d726abd5e30074ca2bef4d66c27179fe38b2a
-    pristine_git_object: 039ed12ea2c2757cc9e0c81d2e16eecd30f1e861
+    last_write_checksum: sha1:4b98e9c2bc6fa1073b3bbf83f6a2cdad2ffc031c
+    pristine_git_object: 137cff1c6e2bb7476dc78e688ed57127b7549c2d
   src/main/java/com/vanta/vanta_auditor_api/operations/ListAuditIssues.java:
     id: 5ff328d0c895
-    last_write_checksum: sha1:68a8ce4d7a82a1a91adf70e55ac0e68126500575
-    pristine_git_object: 2d0f97a0955c779107afc220fdd9a5dba6b1c833
+    last_write_checksum: sha1:3d2334c8407ccccb6fde3f93f090b5dacc3ab9f6
+    pristine_git_object: 3cbddc95f3a26c63ab573474d5d87fde6c721224
   src/main/java/com/vanta/vanta_auditor_api/operations/ListAuditRisks.java:
     id: e30d18c58ce1
-    last_write_checksum: sha1:224dd9b8e7c534cae73d33a5981404e61f676c39
-    pristine_git_object: d3799ab4350c2d6f12f26f1a3a9965244837559b
+    last_write_checksum: sha1:9629ba28de893fe8b3b72519dd9d9978d9686c51
+    pristine_git_object: f0bf4815ba6d5648911cdb0d86eac89bbf6b9dce
   src/main/java/com/vanta/vanta_auditor_api/operations/ListAuditSnapshots.java:
     id: 9b055dc64640
-    last_write_checksum: sha1:f12da6a7b6e4ab98c183e211c5be31c8e7b021f2
-    pristine_git_object: 7d35d588390aa205b180a15ba635eb3090b7b05d
+    last_write_checksum: sha1:0b891cf82612805986735cb1ef4e970578b78c55
+    pristine_git_object: 98120503bf987a647dbefa92c8be1f62bd7f4f5f
   src/main/java/com/vanta/vanta_auditor_api/operations/ListAudits.java:
     id: fb5d761af62e
-    last_write_checksum: sha1:8913a83ed39782b8d2304bd220752f1edd1b7d9c
-    pristine_git_object: c78f7ccad98e395f6ef7abebfaaea81a3874223c
+    last_write_checksum: sha1:759ca6c4e70f60b75ee1e6ea5d7704e672a435e3
+    pristine_git_object: db2e7c827d0f54eb20ce65bd8243a531eb3e5c70
   src/main/java/com/vanta/vanta_auditor_api/operations/ListCodeChanges.java:
     id: 10181f5b68a2
-    last_write_checksum: sha1:eb2850b744d30d1202aa75043b4c43cc206ff50b
-    pristine_git_object: 45997969268d9628484acdb5b8294128fee736d8
+    last_write_checksum: sha1:bf5d78ad33d0686920e9755c72f5b2ed127156a9
+    pristine_git_object: 7a1f15b6cf3977e2d05dd14f114a79fb137fc056
   src/main/java/com/vanta/vanta_auditor_api/operations/ListCommentsForControl.java:
     id: 0cc310b243bf
-    last_write_checksum: sha1:30827ed8c085d777b55ea78472bbeaf95d5edf66
-    pristine_git_object: f897f085d990801a0a7a46aa69ea48780dbf28bf
+    last_write_checksum: sha1:847ac8db6972623b5112302ba12779208a234077
+    pristine_git_object: 35511db7899fc27df5e93c196ab5577a1afb36d4
   src/main/java/com/vanta/vanta_auditor_api/operations/ListCommentsForInformationRequest.java:
     id: 0ea328883d33
-    last_write_checksum: sha1:8e8a24014a4c2d71496b07d1830809b41e4ab051
-    pristine_git_object: fe04763657cd59e6535ee18ddfd788213a841400
+    last_write_checksum: sha1:b2b542077cef907a0f04627cbbbcff7830eb85bd
+    pristine_git_object: 08a4f99848fd97497c7e290d7549b33ac0709a08
   src/main/java/com/vanta/vanta_auditor_api/operations/ListInformationRequestActivity.java:
     id: c7d65159d426
-    last_write_checksum: sha1:b04731ada862851c188229ab2117926906872787
-    pristine_git_object: 7b05fa89275357e5bbe1fe660a4291769672e271
+    last_write_checksum: sha1:97b06765c8859f6caa1fd322ac6782e7b85e1c8e
+    pristine_git_object: 0538c7a87ff9cb36941cc844d49e60b4e0ab92e5
   src/main/java/com/vanta/vanta_auditor_api/operations/ListInformationRequestAuditorFiles.java:
     id: f39a2a0b7101
-    last_write_checksum: sha1:ff21f2140bd424865ba4b1659aecc462db76e643
-    pristine_git_object: ae9c48bbf49a79eeeba7bb11e4dad47a7c7bffa0
+    last_write_checksum: sha1:2cd411b50fd55aaef37628e7aab95e1756df23fb
+    pristine_git_object: 64e6bcbbd64abeefc5b14437035c6ce12ed7a650
   src/main/java/com/vanta/vanta_auditor_api/operations/ListInformationRequestEvidence.java:
     id: 0bb4f526388d
-    last_write_checksum: sha1:6680836e5c72a117e8bb4373d3ef9ca5d6f0decc
-    pristine_git_object: 2c2d682094ff96944e7490f1df42941317ae6b98
+    last_write_checksum: sha1:30efb1b7c68379746557f5615e98176241b85c65
+    pristine_git_object: c58b06aa4a40a08af02fe41b45ede8a124fe9c9e
   src/main/java/com/vanta/vanta_auditor_api/operations/ListInformationRequestTestSnapshotRawData.java:
     id: f92ba1b512f4
-    last_write_checksum: sha1:a7dac7e594c8ac9ee87b98bfa71199ef9becdd9f
-    pristine_git_object: 81658e072d63db7f57442aa6d6d24fdceeeb2e5a
+    last_write_checksum: sha1:8d8eb4301b10eec3808b46153988b824728bb417
+    pristine_git_object: de6aad107c7cd5ff2a34bba3e7f0207a4a91f744
   src/main/java/com/vanta/vanta_auditor_api/operations/ListInformationRequests.java:
     id: 1e6f093f6d03
-    last_write_checksum: sha1:d6cfaa1cceb22d3154af0889c6c0159930aac9a3
-    pristine_git_object: 06fa9035aeb62aa766edb0b3ac655f192076cc99
+    last_write_checksum: sha1:3ad802d176ec8f3004ceb847c9fa3e0fa14c5dc7
+    pristine_git_object: b9e282509491264c79d830d0ff1209bfcb910269
   src/main/java/com/vanta/vanta_auditor_api/operations/ListInformationRequestsForControl.java:
     id: 4ed25ca868c6
-    last_write_checksum: sha1:a10403e92cb3b297efa32c57be61dfe61c7edc26
-    pristine_git_object: c3f2c196b83c5b8f17a833266c4eb9ba96d15e92
+    last_write_checksum: sha1:e970225e830852cc5b0c5c901c9983fe1d281e16
+    pristine_git_object: 9f7df33ca6ac1b704b9adeb6138ec214ed609cfb
   src/main/java/com/vanta/vanta_auditor_api/operations/ListIntegrations.java:
     id: e36a28dc6e7d
-    last_write_checksum: sha1:e97b67218c9673909c182a62042156f7108379d4
-    pristine_git_object: 917c20db0a0d6002a759c953220fce11487e9a92
+    last_write_checksum: sha1:9f5c0da2e979420a28de66feb0a4f28a9d21f66d
+    pristine_git_object: d435d24b5fbc4716a71185b43145ac7444d70ed2
   src/main/java/com/vanta/vanta_auditor_api/operations/ListMonitoredComputersInAuditScope.java:
     id: d320f54441c4
-    last_write_checksum: sha1:86b90cfe6afc4e66b18b56759f3ea55566a537c1
-    pristine_git_object: 505c4327a2b9eb0d6cadc8026fbe77fb1a116f52
+    last_write_checksum: sha1:e853f88b148f293ca7531f35a67e5ad1fcc7bb20
+    pristine_git_object: 00401177c3d51231d4a0f0240e2cdf0e84d0d4a1
   src/main/java/com/vanta/vanta_auditor_api/operations/ListPeopleInAuditScope.java:
     id: b46f2233fd0d
-    last_write_checksum: sha1:d6822335cbb4e0b44e5a299689211ded449398a9
-    pristine_git_object: 277ce6f8e9330874bd1ee62af01fb95edfde1fb1
+    last_write_checksum: sha1:5089cf82ffbc3e7c93084778e285c78f71f16ead
+    pristine_git_object: 38198fa146c9983ca415bbaf675c907cfe97350f
   src/main/java/com/vanta/vanta_auditor_api/operations/ListPersonnelAccountAccess.java:
     id: ac70ede4226c
-    last_write_checksum: sha1:626ef8196bae0525715d819e8d9c147014ff35ff
-    pristine_git_object: cdfe859105373496d16fe3fca6d26f3cdd46b40b
+    last_write_checksum: sha1:e17b5cc205bd30ef85b46fcddb2495007f70e76d
+    pristine_git_object: c94d760dfaf6b2f0e04e2ec0a3837a471e7095e6
   src/main/java/com/vanta/vanta_auditor_api/operations/ListPersonnelGroups.java:
     id: 3ea420c9680d
-    last_write_checksum: sha1:22d9f07d7a9d8449223e9a0eafed11a2f57b0c01
-    pristine_git_object: 605f56fc93097fdef0f2dc10ae8371967aefa0fd
+    last_write_checksum: sha1:47515d629da4395caa0794fe925c4b6d596e392b
+    pristine_git_object: a2da366e24ff444c02cb43ae8ae466daf457562a
   src/main/java/com/vanta/vanta_auditor_api/operations/ListPersonnelPeople.java:
     id: a76f594688d7
-    last_write_checksum: sha1:cac23fb5c60cf4a66319bbfb59875bbb27ec629c
-    pristine_git_object: 5fa7af74d632e37a011c35977177d3103b642e34
+    last_write_checksum: sha1:4eb75a88e7ee3ffa0a198ce61ad98b53a0119036
+    pristine_git_object: 1f57d5770e1b787ac0962dda4879a81a21038b39
   src/main/java/com/vanta/vanta_auditor_api/operations/ListRiskSnapshots.java:
     id: 3f4780bc5777
-    last_write_checksum: sha1:45761d3bdc01c08a7707cb033b936da04e198f21
-    pristine_git_object: 81323008312cb92a5e3f1660b148f7efc6f867b5
+    last_write_checksum: sha1:aae0d75dc40b6c5a4d21e353e6ac111af1a44fbd
+    pristine_git_object: ca957f479ac8e898cf6772e506e634843bb14732
   src/main/java/com/vanta/vanta_auditor_api/operations/ListVendors.java:
     id: 831a12c6b031
-    last_write_checksum: sha1:327313d558d1d94eab34e2f2f0e7ebad28d93351
-    pristine_git_object: 72e0710bf88d9af53e859544887d5568c09cf7bd
+    last_write_checksum: sha1:98732444fb298eb463cf96cef331391e428deb2b
+    pristine_git_object: e8e23ebb55a2408b6f8dfb83484a39717de5340f
   src/main/java/com/vanta/vanta_auditor_api/operations/ListVendorsInAuditScope.java:
     id: f9842dfb9a03
-    last_write_checksum: sha1:3fab909620aee5e4458b8a4cf87ca0628fc8dfd2
-    pristine_git_object: 598dabee3a3c83f6170f3da39162805607a240bf
+    last_write_checksum: sha1:387027853823241ee4365ed994f6c570592dec74
+    pristine_git_object: 9ff329b1464895beb087af4df27890c9a691848d
   src/main/java/com/vanta/vanta_auditor_api/operations/ListVulnerabilities.java:
     id: 6a995481f889
-    last_write_checksum: sha1:dfd26924839d6d7ddca02bafe4ed34509c9bcd69
-    pristine_git_object: 9c81c965989722ef5236424ae311bd5527fac2f4
+    last_write_checksum: sha1:c49bb5d5f608370d123109aa0157ab0b0686f1dc
+    pristine_git_object: 6e0107bba8269e859edb40ca1203d1f5e4062746
   src/main/java/com/vanta/vanta_auditor_api/operations/ListVulnerabilityRemediationsInAuditScope.java:
     id: 21603e69c73f
-    last_write_checksum: sha1:97bb2ed808324122c7dedcb2b4e15b7987ef1c9c
-    pristine_git_object: ee03e64cc8f76c8bdc0688fe805d963026ac377b
+    last_write_checksum: sha1:ecb83a1030a1f06b212dc080489ac25dabb2dd7d
+    pristine_git_object: c86fdd460cdaee942a74e1e6172a258b4a18f613
   src/main/java/com/vanta/vanta_auditor_api/operations/Operations.java:
     id: 4b60f72e90f6
     last_write_checksum: sha1:b992e0d19ef36562f54679b28f422c0b242e0567
     pristine_git_object: f2b757a907ae8f5274ee29d2cbd52b7bcc06ed38
   src/main/java/com/vanta/vanta_auditor_api/operations/ShareInformationRequestList.java:
     id: f524d355e04d
-    last_write_checksum: sha1:7cc3c3a5def5074b37720dfa1da65e12be2e0e52
-    pristine_git_object: 736e5b905860b39c9f099c2ae77c801dd9972b12
+    last_write_checksum: sha1:0b3b94ef059f3fe20224db5fa0450e23f183e112
+    pristine_git_object: 8b0a0ea0c465d8daabafba2b88fc3b98f80d7779
   src/main/java/com/vanta/vanta_auditor_api/operations/UpdateAuditEvidence.java:
     id: 9766e3e0f14f
-    last_write_checksum: sha1:bd1b471f4b015785fd512f0858f29ee6de1aa0d0
-    pristine_git_object: e87ec5485d7de8732f24fb42d67b99258b23790d
+    last_write_checksum: sha1:dc0027cabe3a81512816fef485cc343947378a9e
+    pristine_git_object: 76af59d18952c0800be11a440e11aadc5a9b4509
   src/main/java/com/vanta/vanta_auditor_api/operations/UpdateCommentForControl.java:
     id: ad950c795786
-    last_write_checksum: sha1:43d8913bca863bda320f3a3f79350e4762a84111
-    pristine_git_object: 4aa249056dad424c9fb7f50970021e01247d235d
+    last_write_checksum: sha1:c5540c62610ee508f23b3be3d7076f6c6c059622
+    pristine_git_object: 92c4089d37c532f639b60e046ee659c75a22b34e
   src/main/java/com/vanta/vanta_auditor_api/operations/UpdateCommentForInformationRequest.java:
     id: 0f6c792e9f65
-    last_write_checksum: sha1:45822e861129fb51a19568fff1504361f47440a3
-    pristine_git_object: a25cc9c08aab44e9546074cb00b2629809d59197
+    last_write_checksum: sha1:f8aa2a686c62354def5a093c38fa20cfd6c41a3e
+    pristine_git_object: 8c32cc68a910f9e6dc7b6edf832b92ee6676ce2d
   src/main/java/com/vanta/vanta_auditor_api/operations/UpdateInformationRequest.java:
     id: 3b9aa1e6953e
-    last_write_checksum: sha1:4683e204033b62fc82bbb842b46151cce676ad7f
-    pristine_git_object: ce3183cac1e67faf7ab5fd5776a17761114a0efb
+    last_write_checksum: sha1:73a3eaa72b496aebdc6d68e45f69ed77d738d29a
+    pristine_git_object: a039f9a282fd362dddc2db0ce71e9533a7c588c4
   src/main/java/com/vanta/vanta_auditor_api/operations/UpsertAssessmentForControl.java:
     id: ec9d42bdc336
-    last_write_checksum: sha1:9297ce7a8e8f2d3a0934fa5907e78b4e7e4a54f8
-    pristine_git_object: 8a95aa9e9b12642fb419eb5627cc02a583c6a28b
+    last_write_checksum: sha1:a7a0076540f4b4dae30af0cd15af41d0c08d2ed8
+    pristine_git_object: 8aaf297ca4ea1635cc6a7f473e31011fc8586317
   src/main/java/com/vanta/vanta_auditor_api/utils/AsyncHook.java:
     id: 49d44bc99713
     last_write_checksum: sha1:97961440f7f96040402aa068dc18e20e74dde12b
@@ -5407,10 +5408,6 @@ examples:
           application/json: {"results": {"data": [{"resourceId": "6890e473dce1da5d8406f700", "resourceType": "OktaUser", "rawJson": {"id": "6890e473dce1da5d8406f700", "status": "ACTIVE"}, "dataTooLarge": false}], "pageInfo": {"endCursor": "eyJzbmFwc2hvdElkIjoiNjg5MGU0NzNkY2UxZGE1ZDg0MDZmNzAzIiwiaW5kZXgiOjB9", "hasNextPage": true, "hasPreviousPage": false, "startCursor": "eyJzbmFwc2hvdElkIjoiNjg5MGU0NzNkY2UxZGE1ZDg0MDZmNzAzIiwiaW5kZXgiOjB9"}}}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: |
-  ## Java SDK Changes:
-  * `vanta.audits.listInformationRequestTestSnapshotRawData()`: **Added**
-  * `vanta.audits.getInformationRequestTestSnapshotEvidenceDetail()`:  `response.rawTestData` **Deprecated**
 generatedFiles:
   - .gitattributes
   - USAGE.md
