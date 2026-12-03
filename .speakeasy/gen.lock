@@ -5,15 +5,15 @@ management:
   docVersion: 1.0.0
   speakeasyVersion: 1.811.0
   generationVersion: 2.968.1
-  releaseVersion: 0.9.0
-  configChecksum: 91475fa351972bf20adb7817ae0edc0e
+  releaseVersion: 0.9.1
+  configChecksum: 531c4c6228569d1a187b5f656b9ffb66
   repoURL: https://github.com/VantaInc/vanta-auditor-api-sdk-java.git
   installationURL: https://github.com/VantaInc/vanta-auditor-api-sdk-java
   published: true
 persistentEdits:
-  generation_id: f0b57ade-9624-4f27-970e-67211171ea25
-  pristine_commit_hash: e7f1e23db70eaceb0e19647805fa063991c7fc6e
-  pristine_tree_hash: 4f9e0b96293aad3ec81cd62a2e77f355b2dd594f
+  generation_id: d8346456-2e8b-4355-b236-3c1453944e2f
+  pristine_commit_hash: 5c53d47038f534ad7edbdef7a9f008ed6a1acffe
+  pristine_tree_hash: d8f670628db4269c8c024ebabf14390a7abbabd7
 features:
   java:
     additionalDependencies: 0.1.0
@@ -1753,8 +1753,8 @@ trackedFiles:
     pristine_git_object: de7d1b163d5926363b94e775645373b750f65b30
   gradle.properties:
     id: 2afbb999f001
-    last_write_checksum: sha1:fa0675f344a2d112a4e9341785a339a6e15b70c3
-    pristine_git_object: 85b92a5e39b55cb8ee33561703c92a33bfa051a9
+    last_write_checksum: sha1:14d84487b3208c9ef23c697861f7043317e24ad6
+    pristine_git_object: d6cd028ae53b43e94327a89d0b8b37e1cae3f753
   gradle/wrapper/gradle-wrapper.jar:
     id: ec27dae6e852
     last_write_checksum: sha1:f725fb1467084142d74fd7cd8eab691ab3442611
@@ -1801,8 +1801,8 @@ trackedFiles:
     pristine_git_object: 6fe780087aca3543d948afe54debe725654bf3a3
   src/main/java/com/vanta/vanta_auditor_api/SDKConfiguration.java:
     id: ce55360c720c
-    last_write_checksum: sha1:a324e415ac85ff653016b1a7394f18b79588bb14
-    pristine_git_object: a6dde0bfd97fb8abd64e17df740b944b606e388f
+    last_write_checksum: sha1:a6e96e80545242547f0a70688a55bf6b1ed8b5a5
+    pristine_git_object: b7f3a1bf50ccea537f1e832c2d8bf4af4322d846
   src/main/java/com/vanta/vanta_auditor_api/SecuritySource.java:
     id: 18c0da44b51f
     last_write_checksum: sha1:55dc5f4240c7317c9a5a4080b6e17dc1b6fdd403
