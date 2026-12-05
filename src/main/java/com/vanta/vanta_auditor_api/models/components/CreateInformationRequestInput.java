@@ -58,10 +58,11 @@ public class CreateInformationRequestInput {
 
     /**
      * Framework codes this request addresses.
-     * An empty array if no framework codes are associated.
+     * Omit or pass an empty array if no framework codes are associated.
      */
+    @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("frameworkCodes")
-    private List<String> frameworkCodes;
+    private Optional<? extends List<String>> frameworkCodes;
 
     /**
      * How frequently this request recurs. Null or omitted for one-time requests.
@@ -104,7 +105,7 @@ public class CreateInformationRequestInput {
             @JsonProperty("title") String title,
             @JsonProperty("requestType") InformationRequestType requestType,
             @JsonProperty("description") JsonNullable<String> description,
-            @JsonProperty("frameworkCodes") List<String> frameworkCodes,
+            @JsonProperty("frameworkCodes") Optional<? extends List<String>> frameworkCodes,
             @JsonProperty("cadence") JsonNullable<? extends CreateInformationRequestInputCadence> cadence,
             @JsonProperty("dueDate") JsonNullable<OffsetDateTime> dueDate,
             @JsonProperty("evidenceCaptureDate") JsonNullable<OffsetDateTime> evidenceCaptureDate,
@@ -132,10 +133,9 @@ public class CreateInformationRequestInput {
     public CreateInformationRequestInput(
             String uniqueId,
             String title,
-            InformationRequestType requestType,
-            List<String> frameworkCodes) {
+            InformationRequestType requestType) {
         this(uniqueId, title, requestType,
-            JsonNullable.undefined(), frameworkCodes, JsonNullable.undefined(),
+            JsonNullable.undefined(), Optional.empty(), JsonNullable.undefined(),
             JsonNullable.undefined(), JsonNullable.undefined(), Optional.empty());
     }
 
@@ -180,11 +180,12 @@ public class CreateInformationRequestInput {
 
     /**
      * Framework codes this request addresses.
-     * An empty array if no framework codes are associated.
+     * Omit or pass an empty array if no framework codes are associated.
      */
+    @SuppressWarnings("unchecked")
     @JsonIgnore
-    public List<String> frameworkCodes() {
-        return frameworkCodes;
+    public Optional<List<String>> frameworkCodes() {
+        return (Optional<List<String>>) frameworkCodes;
     }
 
     /**
@@ -288,9 +289,20 @@ public class CreateInformationRequestInput {
 
     /**
      * Framework codes this request addresses.
-     * An empty array if no framework codes are associated.
+     * Omit or pass an empty array if no framework codes are associated.
      */
     public CreateInformationRequestInput withFrameworkCodes(List<String> frameworkCodes) {
+        Utils.checkNotNull(frameworkCodes, "frameworkCodes");
+        this.frameworkCodes = Optional.ofNullable(frameworkCodes);
+        return this;
+    }
+
+
+    /**
+     * Framework codes this request addresses.
+     * Omit or pass an empty array if no framework codes are associated.
+     */
+    public CreateInformationRequestInput withFrameworkCodes(Optional<? extends List<String>> frameworkCodes) {
         Utils.checkNotNull(frameworkCodes, "frameworkCodes");
         this.frameworkCodes = frameworkCodes;
         return this;
@@ -437,7 +449,7 @@ public class CreateInformationRequestInput {
 
         private JsonNullable<String> description = JsonNullable.undefined();
 
-        private List<String> frameworkCodes;
+        private Optional<? extends List<String>> frameworkCodes = Optional.empty();
 
         private JsonNullable<? extends CreateInformationRequestInputCadence> cadence = JsonNullable.undefined();
 
@@ -511,9 +523,19 @@ public class CreateInformationRequestInput {
 
         /**
          * Framework codes this request addresses.
-         * An empty array if no framework codes are associated.
+         * Omit or pass an empty array if no framework codes are associated.
          */
         public Builder frameworkCodes(List<String> frameworkCodes) {
+            Utils.checkNotNull(frameworkCodes, "frameworkCodes");
+            this.frameworkCodes = Optional.ofNullable(frameworkCodes);
+            return this;
+        }
+
+        /**
+         * Framework codes this request addresses.
+         * Omit or pass an empty array if no framework codes are associated.
+         */
+        public Builder frameworkCodes(Optional<? extends List<String>> frameworkCodes) {
             Utils.checkNotNull(frameworkCodes, "frameworkCodes");
             this.frameworkCodes = frameworkCodes;
             return this;
