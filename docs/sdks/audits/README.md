@@ -2039,7 +2039,6 @@ import com.vanta.vanta_auditor_api.models.components.CreateInformationRequestInp
 import com.vanta.vanta_auditor_api.models.components.InformationRequestType;
 import com.vanta.vanta_auditor_api.models.operations.CreateInformationRequestResponse;
 import java.lang.Exception;
-import java.util.List;
 
 public class Application {
 
@@ -2055,7 +2054,6 @@ public class Application {
                     .uniqueId("<id>")
                     .title("<value>")
                     .requestType(InformationRequestType.SAMPLE)
-                    .frameworkCodes(List.of())
                     .build())
                 .call();
 

@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f42d74f5-5725-46fa-b13c-649b7ef895c3
 management:
-  docChecksum: aa88ca39ec3364f0e695448dbf85ab55
+  docChecksum: 46da6b5b45388f08c069704909247ad2
   docVersion: 1.0.0
   speakeasyVersion: 1.811.0
   generationVersion: 2.968.1
-  releaseVersion: 0.9.0
-  configChecksum: 91475fa351972bf20adb7817ae0edc0e
+  releaseVersion: 0.9.1
+  configChecksum: 531c4c6228569d1a187b5f656b9ffb66
   repoURL: https://github.com/VantaInc/vanta-auditor-api-sdk-java.git
   installationURL: https://github.com/VantaInc/vanta-auditor-api-sdk-java
   published: true
 persistentEdits:
-  generation_id: f0b57ade-9624-4f27-970e-67211171ea25
-  pristine_commit_hash: e7f1e23db70eaceb0e19647805fa063991c7fc6e
-  pristine_tree_hash: 4f9e0b96293aad3ec81cd62a2e77f355b2dd594f
+  generation_id: 13b50bd1-c3e5-4a27-b4cf-ed41f643d701
+  pristine_commit_hash: 6881e37c0f26f94d9c752afd183a4a70fd6b1310
+  pristine_tree_hash: f3b868c387b8a952c9f3c0852202c0efbd48435d
 features:
   java:
     additionalDependencies: 0.1.0
@@ -337,8 +337,8 @@ trackedFiles:
     pristine_git_object: 77a7050e7f03e75d3075d8199aa709373d2196fd
   docs/models/components/CreateInformationRequestInput.md:
     id: 86afdc60dbc2
-    last_write_checksum: sha1:0bd64d18c39dd33575e25f5d8aafdf75cd899d30
-    pristine_git_object: 4c0cdd1db54e5ac3563a9ab38056359e58f8c688
+    last_write_checksum: sha1:622d92c9b441c4604c87f964b3f9ecc0eee4fddf
+    pristine_git_object: d74d8e1eafc6e0f70fe6adfe3f46849e61f5f76e
   docs/models/components/CreateInformationRequestInputCadence.md:
     id: 6ba848362744
     last_write_checksum: sha1:49d4e65358cc208eba7bba50273d466e22cb46ab
@@ -1745,16 +1745,16 @@ trackedFiles:
     pristine_git_object: 0808108fb53faaa59313b7f3a8cb82e6a32884ad
   docs/sdks/audits/README.md:
     id: b976aa226e19
-    last_write_checksum: sha1:f3801e38090e0a73842279dbd3f48b37075ab007
-    pristine_git_object: 9ab07b7e5d0b330f66b5b64fd162bf193f7ccdfb
+    last_write_checksum: sha1:bcc9f66398dc849df61d438a6786f54fd9686339
+    pristine_git_object: 016c368bf37b1abf45e6eb6ba1bea85cab08e927
   docs/utils/Blob.md:
     id: 3d9a7c4ad67a
     last_write_checksum: sha1:46ba9a381c8983c4a89c495fbca109cc66851754
     pristine_git_object: de7d1b163d5926363b94e775645373b750f65b30
   gradle.properties:
     id: 2afbb999f001
-    last_write_checksum: sha1:fa0675f344a2d112a4e9341785a339a6e15b70c3
-    pristine_git_object: 85b92a5e39b55cb8ee33561703c92a33bfa051a9
+    last_write_checksum: sha1:14d84487b3208c9ef23c697861f7043317e24ad6
+    pristine_git_object: d6cd028ae53b43e94327a89d0b8b37e1cae3f753
   gradle/wrapper/gradle-wrapper.jar:
     id: ec27dae6e852
     last_write_checksum: sha1:f725fb1467084142d74fd7cd8eab691ab3442611
@@ -1801,8 +1801,8 @@ trackedFiles:
     pristine_git_object: 6fe780087aca3543d948afe54debe725654bf3a3
   src/main/java/com/vanta/vanta_auditor_api/SDKConfiguration.java:
     id: ce55360c720c
-    last_write_checksum: sha1:a324e415ac85ff653016b1a7394f18b79588bb14
-    pristine_git_object: a6dde0bfd97fb8abd64e17df740b944b606e388f
+    last_write_checksum: sha1:a6e96e80545242547f0a70688a55bf6b1ed8b5a5
+    pristine_git_object: b7f3a1bf50ccea537f1e832c2d8bf4af4322d846
   src/main/java/com/vanta/vanta_auditor_api/SecuritySource.java:
     id: 18c0da44b51f
     last_write_checksum: sha1:55dc5f4240c7317c9a5a4080b6e17dc1b6fdd403
@@ -2105,8 +2105,8 @@ trackedFiles:
     pristine_git_object: 61afff2b4d9e88c076be449da5fb6f63cee8d943
   src/main/java/com/vanta/vanta_auditor_api/models/components/CreateInformationRequestInput.java:
     id: 809ef118d19d
-    last_write_checksum: sha1:6fc96db2eb9cea72981cedbccd2a2f7817ef5a2f
-    pristine_git_object: 4405cd02b40fef8acfbe0428ccd1fd38060d9039
+    last_write_checksum: sha1:e301ada7764a3c8516af5860ed562058990813e1
+    pristine_git_object: 4b9118fcc5172b46ba631b6f38761f8fbdcbe4a8
   src/main/java/com/vanta/vanta_auditor_api/models/components/CreateInformationRequestInputCadence.java:
     id: 8a6b3d6bf81b
     last_write_checksum: sha1:77ee447d8db4ab0d8ae04839b40eae40b7221e72
@@ -4929,7 +4929,7 @@ examples:
         path:
           auditId: "<id>"
       requestBody:
-        application/json: {"uniqueId": "<id>", "title": "<value>", "requestType": "SAMPLE", "frameworkCodes": []}
+        application/json: {"uniqueId": "<id>", "title": "<value>", "requestType": "SAMPLE"}
       responses:
         "201":
           application/json: {"id": "6890e473dce1da5d8406f5e7", "uniqueId": "1466132", "additionalControlIds": [], "linkedControlIds": ["c1a2b3c4d5e6f7a8b9c0d1e2"], "approvalStatus": "NEEDS_EVIDENCE", "cadence": "ANNUALLY", "frameworkCodes": [], "segmentIds": ["65fc81a3359c8508c9af880f"], "description": "Provide the data deletion evidence for a sample of terminated customers", "dueDate": "2025-10-28T00:00:00Z", "evidenceCaptureDate": "2025-10-28T00:00:00Z", "requestId": null, "requestType": "SAMPLE", "title": "Terminated Customer Deletion Evidence", "creationDate": "2025-08-01T12:34:56Z", "modificationDate": "2025-08-02T08:00:00Z", "deletionDate": null, "ownerAssignment": {"displayName": "John Doe", "id": "507f1f77bcf86cd799439011", "type": "user"}}
@@ -5408,6 +5408,7 @@ examples:
           application/json: {"results": {"data": [{"resourceId": "6890e473dce1da5d8406f700", "resourceType": "OktaUser", "rawJson": {"id": "6890e473dce1da5d8406f700", "status": "ACTIVE"}, "dataTooLarge": false}], "pageInfo": {"endCursor": "eyJzbmFwc2hvdElkIjoiNjg5MGU0NzNkY2UxZGE1ZDg0MDZmNzAzIiwiaW5kZXgiOjB9", "hasNextPage": true, "hasPreviousPage": false, "startCursor": "eyJzbmFwc2hvdElkIjoiNjg5MGU0NzNkY2UxZGE1ZDg0MDZmNzAzIiwiaW5kZXgiOjB9"}}}
 examplesVersion: 1.0.2
 generatedTests: {}
+releaseNotes: "## Java SDK Changes:\n* `vanta.audits.createInformationRequest()`: \n  *  `request.createInformationRequestInput.frameworkCodes` **Changed**\n"
 generatedFiles:
   - .gitattributes
   - USAGE.md
