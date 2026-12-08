@@ -662,3 +662,13 @@ Based on:
 - [java v0.9.1] .
 ### Releases
 - [Maven Central v0.9.1] https://central.sonatype.com/artifact/com.vanta/vanta-auditor-api/0.9.1 - .
+
+## 2026-12-08 00:02:59
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.811.0 (2.968.1) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [java v0.9.2] .
+### Releases
+- [Maven Central v0.9.2] https://central.sonatype.com/artifact/com.vanta/vanta-auditor-api/0.9.2 - .
