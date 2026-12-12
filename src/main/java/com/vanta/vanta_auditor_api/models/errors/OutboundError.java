@@ -50,6 +50,9 @@ public class OutboundError extends VantaError {
         try {
             bytes = Utils.extractByteArrayFromBody(response);
         } catch (Exception e) {
+            if (e instanceof APIException && e.getCause() instanceof ResponseBodyLimitExceededException) {
+                throw (APIException) e;
+            }
             return new OutboundError(response.statusCode(), null, response, null, e);
         }
         try {

@@ -2,6 +2,7 @@ package com.vanta.vanta_auditor_api;
 
 import com.sun.net.httpserver.HttpServer;
 import com.vanta.vanta_auditor_api.models.components.FinalizeAuditorFileUploadInput;
+import com.vanta.vanta_auditor_api.models.errors.APIException;
 import com.vanta.vanta_auditor_api.models.errors.AsyncAPIException;
 import com.vanta.vanta_auditor_api.models.errors.OutboundError;
 import com.vanta.vanta_auditor_api.models.errors.ResponseBodyLimitExceededException;
@@ -75,6 +76,16 @@ class ResponseBodyLimitTest {
 
     @ParameterizedTest
     @ValueSource(booleans = {true, false})
+    void preservesModeledErrorsOnlyWithinTheLimit(boolean debug) throws IOException {
+        Vanta.Builder builder = respond(409, ERROR, 0).enableHTTPDebugLogging(debug);
+        assertLimit(builder.maxResponseBodyBytes(ERROR.length - 1).build(), 409, ERROR.length - 1);
+        Vanta exact = builder.maxResponseBodyBytes(ERROR.length).build();
+        OutboundError error = assertInstanceOf(OutboundError.class, syncFailure(exact, 409));
+        assertEquals("Fixture error", error.data().orElseThrow().message());
+    }
+
+    @ParameterizedTest
+    @ValueSource(booleans = {true, false})
     void rejectsChunkedBodyBeforeEndOfStream(boolean async) throws IOException {
         CountDownLatch finish = new CountDownLatch(1);
         Vanta sdk = respond(400, ERROR, 0, finish).maxResponseBodyBytes(ERROR.length - 1).build();
@@ -126,15 +137,13 @@ class ResponseBodyLimitTest {
     }
 
     private static void assertLimit(Vanta sdk, int status, int limit) {
-        VantaError sync = syncFailure(sdk, status);
+        APIException sync = assertInstanceOf(APIException.class, syncFailure(sdk, status));
         AsyncAPIException async = asyncFailure(sdk, status);
         for (VantaError failure : new VantaError[]{sync, async}) {
             assertEquals(status, failure.code());
             assertEquals("response", failure.rawResponse().headers().firstValue("X-Fixture").orElseThrow());
             assertTrue(failure.body().isEmpty());
-            Throwable reported = failure instanceof OutboundError
-                    ? ((OutboundError) failure).deserializationException().orElseThrow() : failure;
-            assertEquals(limit, assertInstanceOf(ResponseBodyLimitExceededException.class, reported.getCause()).limitBytes());
+            assertEquals(limit, assertInstanceOf(ResponseBodyLimitExceededException.class, failure.getCause()).limitBytes());
         }
     }
 
