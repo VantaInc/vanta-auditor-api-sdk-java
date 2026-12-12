@@ -1,0 +1,21 @@
+.github/workflows/smoke_test.yaml
+  s_87c2eff7def84c::t_b83fde313c50de 18-19,37-38,40-43,45-46
+SMOKE_TEST.md
+  s_87c2eff7def84c::t_5b2a6c22e2eda0 103-104,108-110
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.9",
+  "base_commit_sha": "fc3817e41ae0e6a8e6168f8e5abe58b5f06fcb48",
+  "prompts": {},
+  "sessions": {
+    "s_87c2eff7def84c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26a13-63f6-7030-b7d7-c2d2d881eaf4",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Victor Noventa <victor@bitcomplete.io>"
+    }
+  }
+}
