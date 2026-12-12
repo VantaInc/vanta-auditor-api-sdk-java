@@ -1,0 +1,35 @@
+.github/workflows/smoke_test.yaml
+  s_87c2eff7def84c::t_8c7e2814ada1ea 19-21,28,51-67,73,75-76
+.speakeasy/gen.yaml
+  s_87c2eff7def84c::t_538c2f652d6177 27-28
+SMOKE_TEST.md
+  s_87c2eff7def84c::t_353f7e65746974 90-95,103-106,109-111
+src/main/java/com/vanta/vanta_auditor_api/SDKConfiguration.java
+  s_87c2eff7def84c::t_14618dd6df54f0 19,51-60
+src/main/java/com/vanta/vanta_auditor_api/models/errors/OutboundError.java
+  s_87c2eff7def84c::t_8b3864afabcb8e 22,73-78
+src/main/java/com/vanta/vanta_auditor_api/models/errors/ResponseBodyLimitExceededException.java
+  s_87c2eff7def84c::t_e9ee0e9a6d5002 1-22
+src/main/java/com/vanta/vanta_auditor_api/utils/ResponseBodyLimit.java
+  s_87c2eff7def84c::t_b7ae0279a2b9c4 1-179
+src/main/java/com/vanta/vanta_auditor_api/utils/SpeakeasyHTTPClient.java
+  s_87c2eff7def84c::t_7157f933ea56dd 49-75,170,187,189-194,278-279,283-284,286-289,294,328,335-336,338,344-345,348-349,365-369,375-381,398,403-414,441,453,457-462
+src/main/java/com/vanta/vanta_auditor_api/utils/Utils.java
+  s_87c2eff7def84c::t_5f7533539c8f63 74,1660-1662,1680-1683
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.9",
+  "base_commit_sha": "1461a91316ede52481090ea14613cc8882b80c56",
+  "prompts": {},
+  "sessions": {
+    "s_87c2eff7def84c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26a13-63f6-7030-b7d7-c2d2d881eaf4",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Victor Noventa <victor@bitcomplete.io>"
+    }
+  }
+}
