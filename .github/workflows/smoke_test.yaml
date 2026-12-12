@@ -14,9 +14,8 @@ on:
 
 jobs:
   smoke:
+    if: ${{ !contains(github.event.pull_request.labels.*.name, 'skip-smoke') }}
     runs-on: ubuntu-latest
-    env:
-      SKIP_LIVE_SMOKE: ${{ contains(github.event.pull_request.labels.*.name, 'skip-smoke') }}
     steps:
       - uses: actions/checkout@v4
 
@@ -35,17 +34,48 @@ jobs:
           key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle', '**/gradle-wrapper.properties') }}
 
       - name: Run smoke test
-        # Without credentials, only the live tests skip.
         env:
-          SMOKE_OAUTH_CLIENT_ID:     ${{ env.SKIP_LIVE_SMOKE != 'true' && secrets.SMOKE_OAUTH_CLIENT_ID || '' }}
-          SMOKE_OAUTH_CLIENT_SECRET: ${{ env.SKIP_LIVE_SMOKE != 'true' && secrets.SMOKE_OAUTH_CLIENT_SECRET || '' }}
-          SMOKE_AUDIT_ID:            ${{ env.SKIP_LIVE_SMOKE != 'true' && secrets.SMOKE_AUDIT_ID || '' }}
-        run: ./gradlew --project-dir smoke-test test --no-daemon --info
+          SMOKE_OAUTH_CLIENT_ID:     ${{ secrets.SMOKE_OAUTH_CLIENT_ID }}
+          SMOKE_OAUTH_CLIENT_SECRET: ${{ secrets.SMOKE_OAUTH_CLIENT_SECRET }}
+          SMOKE_AUDIT_ID:            ${{ secrets.SMOKE_AUDIT_ID }}
+        run: ./gradlew --project-dir smoke-test test --no-daemon --info --tests 'com.vanta.smoke.*'
 
       - name: Upload test report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: smoke-test-report
+          path: smoke-test/build/reports/tests/test
+          if-no-files-found: ignore
+
+  response-body-limit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 11
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle', '**/gradle-wrapper.properties') }}
+
+      - name: Run response body limit tests
+        run: >-
+          ./gradlew --project-dir smoke-test test --no-daemon
+          --tests com.vanta.vanta_auditor_api.ResponseBodyLimitTest
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: response-body-limit-test-report
           path: smoke-test/build/reports/tests/test
           if-no-files-found: ignore

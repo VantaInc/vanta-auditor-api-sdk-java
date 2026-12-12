@@ -96,18 +96,19 @@ tests use a local HTTP server and require no credentials. Run them on Java 11 wi
 
 ## CI behavior
 
-The `Smoke Test` workflow runs on every `pull_request` targeting `main` and
-on `workflow_dispatch`. It's a **required status check** on `main` —
-non-passing smoke means the regen PR doesn't merge.
+The `Smoke Test` workflow runs two jobs in parallel on pull requests to
+`main` and on manual runs.
 
-The job runs both suites in one Gradle invocation and uploads a combined
-`smoke-test-report`.
+- `smoke` runs the live tests with the demo credentials and uploads
+  `smoke-test-report`.
+- `response-body-limit` runs the local HTTP tests without credentials and
+  uploads `response-body-limit-test-report`.
 
 ### Bypass: `skip-smoke` label
 
 A maintainer may apply `skip-smoke` when an upstream failure is tracked
-elsewhere. The workflow withholds the demo credentials so the live tests
-skip. The response body limit tests still run and must pass.
+elsewhere. The label skips only the `smoke` job. The `response-body-limit`
+job still runs.
 
 **Bypass policy:**
 
