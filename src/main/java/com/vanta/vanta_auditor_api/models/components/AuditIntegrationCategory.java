@@ -9,6 +9,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 public enum AuditIntegrationCategory {
+    ARTIFICIAL_INTELLIGENCE("ARTIFICIAL_INTELLIGENCE"),
     ATS_MERGE_ACCOUNT("ATS_MERGE_ACCOUNT"),
     BACKGROUND_CHECK_SERVICE("BACKGROUND_CHECK_SERVICE"),
     CLOUD_PROVIDER("CLOUD_PROVIDER"),

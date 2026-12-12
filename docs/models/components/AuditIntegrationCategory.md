@@ -5,7 +5,7 @@
 ```java
 import com.vanta.vanta_auditor_api.models.components.AuditIntegrationCategory;
 
-AuditIntegrationCategory value = AuditIntegrationCategory.ATS_MERGE_ACCOUNT;
+AuditIntegrationCategory value = AuditIntegrationCategory.ARTIFICIAL_INTELLIGENCE;
 ```
 
 
@@ -13,6 +13,7 @@ AuditIntegrationCategory value = AuditIntegrationCategory.ATS_MERGE_ACCOUNT;
 
 | Name                                   | Value                                  |
 | -------------------------------------- | -------------------------------------- |
+| `ARTIFICIAL_INTELLIGENCE`              | ARTIFICIAL_INTELLIGENCE                |
 | `ATS_MERGE_ACCOUNT`                    | ATS_MERGE_ACCOUNT                      |
 | `BACKGROUND_CHECK_SERVICE`             | BACKGROUND_CHECK_SERVICE               |
 | `CLOUD_PROVIDER`                       | CLOUD_PROVIDER                         |
