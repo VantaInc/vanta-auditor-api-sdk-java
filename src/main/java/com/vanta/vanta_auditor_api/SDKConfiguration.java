@@ -16,7 +16,7 @@ import java.util.Optional;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 
-public class SDKConfiguration {
+public class SDKConfiguration implements Cloneable {
 
     private static final String LANGUAGE = "java";
     public static final String OPENAPI_DOC_VERSION = "1.0.0";
@@ -47,6 +47,16 @@ public class SDKConfiguration {
     public void setClient(HTTPClient client) {
         Utils.checkNotNull(client, "client");
         this.client = client;
+    }
+
+    SDKConfiguration copyWithClient(HTTPClient client) {
+        try {
+            SDKConfiguration copy = (SDKConfiguration) super.clone();
+            copy.setClient(client);
+            return copy;
+        } catch (CloneNotSupportedException e) {
+            throw new AssertionError(e);
+        }
     }
     
     private String serverUrl;

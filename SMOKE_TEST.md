@@ -87,9 +87,12 @@ disappear on the next cron run. See `smoke-test/settings.gradle` for the
 substitution rule that wires the local SDK in as the
 `com.vanta:vanta-auditor-api` dependency.
 
-Without the env vars, every test reports as skipped (`org.opentest4j.TestAbortedException`).
-This is by design so `./gradlew check` doesn't break for engineers who don't
-have demo-account creds.
+Without the env vars, the live tests report as skipped. The response body limit
+tests use a local HTTP server and require no credentials. Run them on Java 11 with
+
+```bash
+./gradlew --project-dir smoke-test test --tests com.vanta.vanta_auditor_api.ResponseBodyLimitTest
+```
 
 ## CI behavior
 
@@ -97,12 +100,15 @@ The `Smoke Test` workflow runs on every `pull_request` targeting `main` and
 on `workflow_dispatch`. It's a **required status check** on `main` —
 non-passing smoke means the regen PR doesn't merge.
 
+The job runs the response body limit tests first and uploads their report as
+`response-body-limit-test-report`. It then runs the live smoke tests with the
+demo account and uploads their report separately.
+
 ### Bypass: `skip-smoke` label
 
-A maintainer may apply the `skip-smoke` label on a PR to bypass the gate
-when the failure is upstream (e.g. a Vanta API regression being fixed
-elsewhere) and the SDK changes themselves are fine. The workflow still runs
-and reports passing, but logs that it bypassed.
+A maintainer may apply the `skip-smoke` label on a PR to bypass the live smoke
+test when an upstream failure is tracked elsewhere. The response body limit
+tests still run and must pass.
 
 **Bypass policy:**
 

@@ -19,6 +19,7 @@ import java.lang.Throwable;
 import java.net.http.HttpResponse;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
 
 @SuppressWarnings("serial")
 public class OutboundError extends VantaError {
@@ -69,6 +70,12 @@ public class OutboundError extends VantaError {
                 .handle((bytes, err) -> {
                     // if a body read error occurs, we want to transform the exception
                     if (err != null) {
+                        Throwable cause = err instanceof CompletionException && err.getCause() != null
+                                ? err.getCause() : err;
+                        if (cause instanceof AsyncAPIException
+                                && cause.getCause() instanceof ResponseBodyLimitExceededException) {
+                            throw (AsyncAPIException) cause;
+                        }
                         throw new AsyncAPIException(
                                 "Error reading response body: " + err.getMessage(),
                                 response.statusCode(),
