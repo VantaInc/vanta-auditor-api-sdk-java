@@ -1,0 +1,25 @@
+.github/workflows/integration_test.yaml
+  s_87c2eff7def84c::t_e293cfddf1b231 1-30
+.github/workflows/smoke_test.yaml
+  s_87c2eff7def84c::t_25927e18b11c6b 19-36,38,41,48,57,62,65
+SMOKE_TEST.md
+  s_87c2eff7def84c::t_a8a5492172386c 90-92,96-98,102-105
+build-extras.gradle
+  s_87c2eff7def84c::t_5092c40890a6c3 5-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.9",
+  "base_commit_sha": "b3ef84b9e8ab4c0b61dafdb69700a8a309ff1cdc",
+  "prompts": {},
+  "sessions": {
+    "s_87c2eff7def84c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26a13-63f6-7030-b7d7-c2d2d881eaf4",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Victor Noventa <victor@bitcomplete.io>"
+    }
+  }
+}
