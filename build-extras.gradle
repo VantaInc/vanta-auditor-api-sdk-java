@@ -2,3 +2,16 @@
 // * is referred to in an `apply from` command in `build.gradle`
 // * can be used to customise `build.gradle`
 // * is generated once and not overwritten in SDK generation updates
+
+testing {
+    suites {
+        integrationTest(JvmTestSuite) {
+            useJUnitJupiter('5.10.2')
+            dependencies {
+                implementation project()
+            }
+        }
+    }
+}
+
+check.dependsOn testing.suites.integrationTest
