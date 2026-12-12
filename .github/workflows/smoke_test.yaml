@@ -15,23 +15,9 @@ on:
 jobs:
   smoke:
     runs-on: ubuntu-latest
+    env:
+      SKIP_LIVE_SMOKE: ${{ contains(github.event.pull_request.labels.*.name, 'skip-smoke') }}
     steps:
-      # Branch protection requires this job to pass. The `skip-smoke` label
-      # bypasses the live test. The credential-free SDK tests
-      # still run in the required job. See SMOKE_TEST.md for the bypass policy.
-      - name: Check for skip-smoke label
-        id: skip
-        if: github.event_name == 'pull_request'
-        run: |
-          labels='${{ toJson(github.event.pull_request.labels.*.name) }}'
-          if echo "$labels" | grep -q '"skip-smoke"'; then
-            echo "Live smoke test bypassed via 'skip-smoke' label."
-            echo "Tracking issue must be linked in the PR description."
-            echo "skipped=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "skipped=false" >> "$GITHUB_OUTPUT"
-          fi
-
       - uses: actions/checkout@v4
 
       - name: Set up Java
@@ -48,32 +34,16 @@ jobs:
             ~/.gradle/wrapper
           key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle', '**/gradle-wrapper.properties') }}
 
-      - name: Run response body limit tests
-        run: >-
-          ./gradlew --project-dir smoke-test test --no-daemon
-          --tests com.vanta.vanta_auditor_api.ResponseBodyLimitTest
-
-      - name: Upload response body limit test report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: response-body-limit-test-report
-          path: |
-            smoke-test/build/reports/tests/test
-            smoke-test/build/test-results/test
-          if-no-files-found: ignore
-
-      - name: Run live smoke test
-        id: live
-        if: steps.skip.outputs.skipped != 'true'
+      - name: Run smoke test
+        # Without credentials, only the live tests skip.
         env:
-          SMOKE_OAUTH_CLIENT_ID:     ${{ secrets.SMOKE_OAUTH_CLIENT_ID }}
-          SMOKE_OAUTH_CLIENT_SECRET: ${{ secrets.SMOKE_OAUTH_CLIENT_SECRET }}
-          SMOKE_AUDIT_ID:            ${{ secrets.SMOKE_AUDIT_ID }}
-        run: ./gradlew --project-dir smoke-test test --no-daemon --info --tests com.vanta.smoke.SmokeTest
+          SMOKE_OAUTH_CLIENT_ID:     ${{ env.SKIP_LIVE_SMOKE != 'true' && secrets.SMOKE_OAUTH_CLIENT_ID || '' }}
+          SMOKE_OAUTH_CLIENT_SECRET: ${{ env.SKIP_LIVE_SMOKE != 'true' && secrets.SMOKE_OAUTH_CLIENT_SECRET || '' }}
+          SMOKE_AUDIT_ID:            ${{ env.SKIP_LIVE_SMOKE != 'true' && secrets.SMOKE_AUDIT_ID || '' }}
+        run: ./gradlew --project-dir smoke-test test --no-daemon --info
 
-      - name: Upload live smoke test report
-        if: always() && (steps.live.outcome == 'success' || steps.live.outcome == 'failure')
+      - name: Upload test report
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: smoke-test-report

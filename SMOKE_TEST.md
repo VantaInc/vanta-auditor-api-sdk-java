@@ -100,15 +100,14 @@ The `Smoke Test` workflow runs on every `pull_request` targeting `main` and
 on `workflow_dispatch`. It's a **required status check** on `main` —
 non-passing smoke means the regen PR doesn't merge.
 
-The job runs the response body limit tests first and uploads their report as
-`response-body-limit-test-report`. It then runs the live smoke tests with the
-demo account and uploads their report separately.
+The job runs both suites in one Gradle invocation and uploads a combined
+`smoke-test-report`.
 
 ### Bypass: `skip-smoke` label
 
-A maintainer may apply the `skip-smoke` label on a PR to bypass the live smoke
-test when an upstream failure is tracked elsewhere. The response body limit
-tests still run and must pass.
+A maintainer may apply `skip-smoke` when an upstream failure is tracked
+elsewhere. The workflow withholds the demo credentials so the live tests
+skip. The response body limit tests still run and must pass.
 
 **Bypass policy:**
 
