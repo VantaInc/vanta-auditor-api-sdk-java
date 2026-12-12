@@ -68,6 +68,7 @@ public class Vanta {
         private final SDKConfiguration sdkConfiguration = new SDKConfiguration();
         private String serverUrl;
         private String server;
+        private Integer maxResponseBodyBytes;
         
 
         private Builder() {
@@ -172,6 +173,19 @@ public class Vanta {
         }
 
         /**
+         * Overrides the built-in HTTP client's 16 MiB per-response body limit.
+         * The limit covers success and error responses and is enforced before buffering.
+         * An explicit limit requires the built-in client.
+         *
+         * @param maxBytes The limit in bytes, from 1 to 2,147,483,639 inclusive.
+         * @return The builder instance.
+         */
+        public Builder maxResponseBodyBytes(int maxBytes) {
+            this.maxResponseBodyBytes = maxBytes;
+            return this;
+        }
+
+        /**
          * Enables debug logging for HTTP requests and responses, including JSON body content.
          * <p>
          * Convenience method that calls {@link HTTPClient#enableDebugLogging(boolean)}.
@@ -203,14 +217,25 @@ public class Vanta {
          * Builds a new instance of the SDK.
          *
          * @return The SDK instance.
+         * @throws IllegalArgumentException if the response body limit is out of range.
+         * @throws IllegalStateException if a custom client or init hook replaces the explicitly limited client.
          */
         public Vanta build() {
+            SDKConfiguration configuration = sdkConfiguration;
+            if (maxResponseBodyBytes != null) {
+                HTTPClient client = sdkConfiguration.client();
+                if (client.getClass() != SpeakeasyHTTPClient.class) {
+                    throw new IllegalStateException("maxResponseBodyBytes requires the built-in HTTP client");
+                }
+                configuration = sdkConfiguration.copyWithClient(
+                        ((SpeakeasyHTTPClient) client).withMaxResponseBodyBytes(maxResponseBodyBytes));
+            }
             if (serverUrl == null || serverUrl.isBlank()) {
                 serverUrl = SERVERS[0];
-                sdkConfiguration.setServerIdx(0);
+                configuration.setServerIdx(0);
             }
-            sdkConfiguration.setServerUrl(serverUrl);
-            return new Vanta(sdkConfiguration);
+            configuration.setServerUrl(serverUrl);
+            return new Vanta(configuration, maxResponseBodyBytes != null);
         }
     }
 
@@ -223,7 +248,7 @@ public class Vanta {
         return new Builder();
     }
 
-    private Vanta(SDKConfiguration sdkConfiguration) {
+    private Vanta(SDKConfiguration sdkConfiguration, boolean requireConfiguredClient) {
         sdkConfiguration.initialize();
         this.audits = new Audits(sdkConfiguration);
         this.auditors = new Auditors(sdkConfiguration);
@@ -231,6 +256,9 @@ public class Vanta {
                 new SdkInitData(
                         sdkConfiguration.resolvedServerUrl(), 
                         sdkConfiguration.client()));
+        if (requireConfiguredClient && data.client() != sdkConfiguration.client()) {
+            throw new IllegalStateException("An SDK init hook replaced the client configured with maxResponseBodyBytes");
+        }
         sdkConfiguration.setServerUrl(data.baseUrl());
         sdkConfiguration.setClient(data.client());
         this.asyncSDK = new AsyncVanta(this, sdkConfiguration);

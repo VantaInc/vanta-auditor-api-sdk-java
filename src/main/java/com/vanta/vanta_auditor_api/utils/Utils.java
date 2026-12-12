@@ -71,6 +71,7 @@ import com.fasterxml.jackson.databind.type.TypeFactory;
 
 import com.vanta.vanta_auditor_api.models.errors.APIException;
 import com.vanta.vanta_auditor_api.models.errors.AsyncAPIException;
+import com.vanta.vanta_auditor_api.models.errors.ResponseBodyLimitExceededException;
 
 
 public final class Utils {
@@ -1656,6 +1657,9 @@ public final class Utils {
         } catch (java.io.InterruptedIOException | java.net.http.HttpTimeoutException e) {
             throw new java.io.UncheckedIOException(e);
         } catch (Exception e) {
+            if (e instanceof APIException && e.getCause() instanceof ResponseBodyLimitExceededException) {
+                throw (APIException) e;
+            }
             throw APIException.from(
                     "Error deserializing response body: " + e.getMessage(), response, e);
         }
@@ -1672,6 +1676,10 @@ public final class Utils {
                         if (cause instanceof java.io.InterruptedIOException
                                 || cause instanceof java.net.http.HttpTimeoutException) {
                             throw new java.io.UncheckedIOException((java.io.IOException) cause);
+                        }
+                        if (cause instanceof AsyncAPIException
+                                && cause.getCause() instanceof ResponseBodyLimitExceededException) {
+                            throw (AsyncAPIException) cause;
                         }
                         throw new AsyncAPIException(
                                 "Error reading response body: " + err.getMessage(),
