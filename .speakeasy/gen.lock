@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f42d74f5-5725-46fa-b13c-649b7ef895c3
 management:
-  docChecksum: 46da6b5b45388f08c069704909247ad2
+  docChecksum: 68d4737b59cff85a501086226e462011
   docVersion: 1.0.0
   speakeasyVersion: 1.811.0
   generationVersion: 2.968.1
-  releaseVersion: 0.9.2
-  configChecksum: 89041a88eee5f086a54e142db84a5ab8
+  releaseVersion: 0.9.3
+  configChecksum: b986616be58dfc875156eca1acc7363e
   repoURL: https://github.com/VantaInc/vanta-auditor-api-sdk-java.git
   installationURL: https://github.com/VantaInc/vanta-auditor-api-sdk-java
   published: true
 persistentEdits:
-  generation_id: 6e1b7eb8-205c-4c4f-8e2f-c86db56df31c
-  pristine_commit_hash: 3dadaa364b37033b3ae3d49f8052c88c1cbbc212
-  pristine_tree_hash: 0f297f1f2626a8e9da9ab684b0f528bbd0ca9b43
+  generation_id: d43044f9-6359-4446-af30-3d7d6e991a53
+  pristine_commit_hash: ef3c906afe21bb623d0b4a60f4f1626c243f61f4
+  pristine_tree_hash: 564e4739761a940275117a6cb700bb748a4f3d37
 features:
   java:
     additionalDependencies: 0.1.0
@@ -137,8 +137,8 @@ trackedFiles:
     pristine_git_object: bbc0e1d495bf86bd5c3d20c7f713080c428b2ef2
   docs/models/components/AuditIntegrationCategory.md:
     id: c8ab2e96d792
-    last_write_checksum: sha1:66b97241e32fa4dcff2d48baac54c43a7dc1e75a
-    pristine_git_object: c56b11fbce0fe6bfdf3e20c4675a82fe7142c10c
+    last_write_checksum: sha1:6ecb79c138dd474d4400bab5dd8acbc5fdf083e3
+    pristine_git_object: 5d75c544e998f74c3c9602c6039509b50579f42e
   docs/models/components/AuditIntegrationTag.md:
     id: 9807f4cc72e4
     last_write_checksum: sha1:a4a47d361b62ff1f7b709de4ba6bce3abd15d54c
@@ -1753,8 +1753,8 @@ trackedFiles:
     pristine_git_object: de7d1b163d5926363b94e775645373b750f65b30
   gradle.properties:
     id: 2afbb999f001
-    last_write_checksum: sha1:f7755f251361b4436607d8b2026fedcd129ef6df
-    pristine_git_object: 6cd70fdf861368a049e1d9d88db26dca2cfa278e
+    last_write_checksum: sha1:46418464fba3cf91ae4c49a6b3ab2eda898f0869
+    pristine_git_object: 3ff32ae349290dc9672e0313dd8fd27769e7e2b5
   gradle/wrapper/gradle-wrapper.jar:
     id: ec27dae6e852
     last_write_checksum: sha1:f725fb1467084142d74fd7cd8eab691ab3442611
@@ -1801,8 +1801,8 @@ trackedFiles:
     pristine_git_object: 6fe780087aca3543d948afe54debe725654bf3a3
   src/main/java/com/vanta/vanta_auditor_api/SDKConfiguration.java:
     id: ce55360c720c
-    last_write_checksum: sha1:26d9b24d274abda4ef7eeb962b3b81993d3f10b9
-    pristine_git_object: 6eb1a3b5917d971519b6ec7823f05bdb336d8e24
+    last_write_checksum: sha1:fc742e6eb6d0face9da95a8a404a3cd3dbe2f965
+    pristine_git_object: 00733c55ade6e2537d8232cdd4507ebc35a5ae0f
   src/main/java/com/vanta/vanta_auditor_api/SecuritySource.java:
     id: 18c0da44b51f
     last_write_checksum: sha1:55dc5f4240c7317c9a5a4080b6e17dc1b6fdd403
@@ -1905,8 +1905,8 @@ trackedFiles:
     pristine_git_object: 40d548b68d99c184c05d9fe819c0a3a2efdee7af
   src/main/java/com/vanta/vanta_auditor_api/models/components/AuditIntegrationCategory.java:
     id: b5402604815e
-    last_write_checksum: sha1:63bbc9d5e8c297112d29776c16cd48f00a98b337
-    pristine_git_object: 424b73e41ef202f78c107d4d58e600eb7730b123
+    last_write_checksum: sha1:6e5ec55af4d128242bab727038158a701fb51179
+    pristine_git_object: 0d0c3067ff6bdec2ab9390af8e40e122f7bf6b45
   src/main/java/com/vanta/vanta_auditor_api/models/components/AuditIntegrationTag.java:
     id: 15b12a8ca57f
     last_write_checksum: sha1:3d302508ce7736d67e6e0965af51204b3068519d
@@ -5408,6 +5408,7 @@ examples:
           application/json: {"results": {"data": [{"resourceId": "6890e473dce1da5d8406f700", "resourceType": "OktaUser", "rawJson": {"id": "6890e473dce1da5d8406f700", "status": "ACTIVE"}, "dataTooLarge": false}], "pageInfo": {"endCursor": "eyJzbmFwc2hvdElkIjoiNjg5MGU0NzNkY2UxZGE1ZDg0MDZmNzAzIiwiaW5kZXgiOjB9", "hasNextPage": true, "hasPreviousPage": false, "startCursor": "eyJzbmFwc2hvdElkIjoiNjg5MGU0NzNkY2UxZGE1ZDg0MDZmNzAzIiwiaW5kZXgiOjB9"}}}
 examplesVersion: 1.0.2
 generatedTests: {}
+releaseNotes: "## Java SDK Changes:\n* `vanta.audits.listIntegrations()`: \n  *  `request.categoriesMatchesAny` **Changed**\n"
 generatedFiles:
   - .gitattributes
   - USAGE.md
