@@ -46,7 +46,33 @@ public class SpeakeasyHTTPClient implements HTTPClient {
 
     private static final ScheduledThreadPoolExecutor DEADLINES = deadlineScheduler();
 
-    private final HttpClient client = HttpClient.newHttpClient();
+    private final HttpClient client;
+    private final ResponseBodyLimit responseBodyLimit;
+
+    public SpeakeasyHTTPClient() {
+        this(HttpClient.newHttpClient());
+    }
+
+    SpeakeasyHTTPClient(HttpClient client) {
+        this(client, ResponseBodyLimit.DEFAULT_BYTES);
+    }
+
+    private SpeakeasyHTTPClient(HttpClient client, int maxResponseBodyBytes) {
+        this.client = client;
+        this.responseBodyLimit = new ResponseBodyLimit(maxResponseBodyBytes);
+    }
+
+    /**
+     * Returns a built-in client with the same transport and debug configuration and the given body limit.
+     *
+     * @param maxBytes The limit in bytes, from 1 to 2,147,483,639 inclusive.
+     * @return The configured client.
+     */
+    public SpeakeasyHTTPClient withMaxResponseBodyBytes(int maxBytes) {
+        SpeakeasyHTTPClient configured = new SpeakeasyHTTPClient(client, maxBytes);
+        configured.localDebugEnabled = localDebugEnabled;
+        return configured;
+    }
 
     private static final Set<String> STREAMING_MEDIA_TYPES =
             Set.of("text/event-stream", "application/x-ndjson", "application/jsonl");
@@ -141,6 +167,7 @@ public class SpeakeasyHTTPClient implements HTTPClient {
         if (remainingNanos != Long.MAX_VALUE) {
             response = new ResponseWithBody<>(response, in -> new DeadlineInputStream(in, remainingNanos));
         }
+        response = responseBodyLimit.wrapStream(response);
         if (isDebugLoggingEnabled()) {
             response = logResponse(response, true);
         }
@@ -157,10 +184,14 @@ public class SpeakeasyHTTPClient implements HTTPClient {
         return client.sendAsync(request, HttpResponse.BodyHandlers.ofPublisher())
                 .thenApply(response -> {
                     long remainingNanos = remainingNanos(sent, startNanos);
+                    responseBodyLimit.checkPublisherLength(response);
                     // TODO: log responses when helper for Blob is setup
-                    return new ResponseWithBody<>(response, publisher -> Blob.from(remainingNanos == Long.MAX_VALUE
-                            ? publisher
-                            : new DeadlinePublisher(publisher, remainingNanos)));
+                    return new ResponseWithBody<>(response, publisher -> {
+                        if (publisher == null) {
+                            return null;
+                        }
+                        return Blob.from(new DeadlinePublisher(publisher, remainingNanos, response, responseBodyLimit));
+                    });
                 });
     }
 
@@ -244,17 +275,23 @@ public class SpeakeasyHTTPClient implements HTTPClient {
     private static final class DeadlinePublisher implements Flow.Publisher<List<ByteBuffer>> {
         private final Flow.Publisher<List<ByteBuffer>> source;
         private final ScheduledFuture<?> deadline;
+        private final HttpResponse<?> response;
+        private final ResponseBodyLimit limit;
         private DeadlineSubscriber subscriber;
         private boolean expired;
 
-        DeadlinePublisher(Flow.Publisher<List<ByteBuffer>> source, long remainingNanos) {
+        DeadlinePublisher(Flow.Publisher<List<ByteBuffer>> source, long remainingNanos,
+                         HttpResponse<?> response, ResponseBodyLimit limit) {
             this.source = source;
-            this.deadline = DEADLINES.schedule(this::expire, remainingNanos, TimeUnit.NANOSECONDS);
+            this.response = response;
+            this.limit = limit;
+            this.deadline = remainingNanos == Long.MAX_VALUE ? null
+                    : DEADLINES.schedule(this::expire, remainingNanos, TimeUnit.NANOSECONDS);
         }
 
         @Override
         public void subscribe(Flow.Subscriber<? super List<ByteBuffer>> downstream) {
-            DeadlineSubscriber s = new DeadlineSubscriber(downstream, deadline);
+            DeadlineSubscriber s = new DeadlineSubscriber(downstream, deadline, response, limit);
             boolean late;
             synchronized (this) {
                 late = expired;
@@ -288,39 +325,28 @@ public class SpeakeasyHTTPClient implements HTTPClient {
                 s.expire();
                 return;
             }
-            source.subscribe(new Flow.Subscriber<List<ByteBuffer>>() {
-                @Override
-                public void onSubscribe(Flow.Subscription subscription) {
-                    subscription.cancel();
-                }
-
-                @Override
-                public void onNext(List<ByteBuffer> item) {
-                }
-
-                @Override
-                public void onError(Throwable throwable) {
-                }
-
-                @Override
-                public void onComplete() {
-                }
-            });
+            ResponseBodyLimit.cancelBody(source);
         }
     }
 
     private static final class DeadlineSubscriber implements Flow.Subscriber<List<ByteBuffer>> {
         private final Flow.Subscriber<? super List<ByteBuffer>> downstream;
         private final ScheduledFuture<?> deadline;
+        private final HttpResponse<?> response;
+        private final ResponseBodyLimit limit;
         private Flow.Subscription upstream;
+        private int receivedBytes;
         private boolean subscribed;
         private boolean emitting;
         private boolean expirePending;
         private boolean done;
 
-        DeadlineSubscriber(Flow.Subscriber<? super List<ByteBuffer>> downstream, ScheduledFuture<?> deadline) {
+        DeadlineSubscriber(Flow.Subscriber<? super List<ByteBuffer>> downstream, ScheduledFuture<?> deadline,
+                          HttpResponse<?> response, ResponseBodyLimit limit) {
             this.downstream = downstream;
             this.deadline = deadline;
+            this.response = response;
+            this.limit = limit;
         }
 
         @Override
@@ -336,12 +362,23 @@ public class SpeakeasyHTTPClient implements HTTPClient {
             downstream.onSubscribe(new Flow.Subscription() {
                 @Override
                 public void request(long n) {
+                    synchronized (DeadlineSubscriber.this) {
+                        if (done) {
+                            return;
+                        }
+                    }
                     subscription.request(n);
                 }
 
                 @Override
                 public void cancel() {
-                    deadline.cancel(false);
+                    synchronized (DeadlineSubscriber.this) {
+                        if (done) {
+                            return;
+                        }
+                        done = true;
+                    }
+                    cancelDeadline();
                     subscription.cancel();
                 }
             });
@@ -358,11 +395,23 @@ public class SpeakeasyHTTPClient implements HTTPClient {
 
         @Override
         public void onNext(List<ByteBuffer> item) {
+            int count = limit.countBytes(item, receivedBytes);
             synchronized (this) {
                 if (done) {
                     return;
                 }
-                emitting = true;
+                // Timeout and size rejection use the same terminal state.
+                if (count < 0) {
+                    done = true;
+                } else {
+                    receivedBytes = count;
+                    emitting = true;
+                }
+            }
+            if (count < 0) {
+                cancelDeadline();
+                downstream.onError(limit.rejectPublisher(response, upstream::cancel));
+                return;
             }
             boolean signal;
             try {
@@ -389,7 +438,7 @@ public class SpeakeasyHTTPClient implements HTTPClient {
                 }
                 done = true;
             }
-            deadline.cancel(false);
+            cancelDeadline();
             downstream.onError(throwable);
         }
 
@@ -401,8 +450,14 @@ public class SpeakeasyHTTPClient implements HTTPClient {
                 }
                 done = true;
             }
-            deadline.cancel(false);
+            cancelDeadline();
             downstream.onComplete();
+        }
+
+        private void cancelDeadline() {
+            if (deadline != null) {
+                deadline.cancel(false);
+            }
         }
 
         void expire() {
