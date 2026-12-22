@@ -62,8 +62,8 @@ public class Vanta {
 
     /**
      * The Builder class allows the configuration of a new instance of the SDK.
-     * Each build captures the current settings. Custom HTTP clients and security sources
-     * are used by reference and may have state of their own.
+     * Each build captures the current settings. Caller-supplied transports and security sources
+     * are used by reference unless a builder option configures a separate built-in transport.
      */
     public static class Builder {
 
@@ -71,6 +71,7 @@ public class Vanta {
         private String serverUrl;
         private String server;
         private Integer maxResponseBodyBytes;
+        private boolean ownsHttpClient = true;
         
 
         private Builder() {
@@ -84,6 +85,7 @@ public class Vanta {
          */
         public Builder client(HTTPClient client) {
             this.sdkConfiguration.setClient(client);
+            this.ownsHttpClient = false;
             return this;
         }
         /**
@@ -190,15 +192,21 @@ public class Vanta {
         /**
          * Enables debug logging for HTTP requests and responses, including JSON body content.
          * <p>
-         * For the built-in client this sets the value for subsequent builds. For a custom
-         * HTTP client this calls {@link HTTPClient#enableDebugLogging(boolean)} on that instance.
+         * For the built-in transport this sets the value for subsequent builds. For a custom
+         * implementation this calls {@link HTTPClient#enableDebugLogging(boolean)} directly.
          * </p>
          *
          * @param enabled Whether to enable debug logging.
          * @return The builder instance.
          */
         public Builder enableHTTPDebugLogging(boolean enabled) {
-            this.sdkConfiguration.client().enableDebugLogging(enabled);
+            HTTPClient client = sdkConfiguration.client();
+            if (!ownsHttpClient && client.getClass() == SpeakeasyHTTPClient.class) {
+                client = new SpeakeasyHTTPClient((SpeakeasyHTTPClient) client);
+                sdkConfiguration.setClient(client);
+                ownsHttpClient = true;
+            }
+            client.enableDebugLogging(enabled);
             return this;
         }
 
@@ -223,13 +231,13 @@ public class Vanta {
          */
         public Vanta build() {
             HTTPClient client = sdkConfiguration.client();
-            if (client.getClass() == SpeakeasyHTTPClient.class) {
-                SpeakeasyHTTPClient builtInClient = (SpeakeasyHTTPClient) client;
-                client = maxResponseBodyBytes == null
-                        ? builtInClient.copy()
-                        : builtInClient.withMaxResponseBodyBytes(maxResponseBodyBytes);
-            } else if (maxResponseBodyBytes != null) {
-                throw new IllegalStateException("maxResponseBodyBytes requires the built-in HTTP client");
+            if (maxResponseBodyBytes != null) {
+                if (client.getClass() != SpeakeasyHTTPClient.class) {
+                    throw new IllegalStateException("maxResponseBodyBytes requires the built-in HTTP client");
+                }
+                client = ((SpeakeasyHTTPClient) client).withMaxResponseBodyBytes(maxResponseBodyBytes);
+            } else if (ownsHttpClient) {
+                client = new SpeakeasyHTTPClient((SpeakeasyHTTPClient) client);
             }
             SDKConfiguration configuration = sdkConfiguration.copyWithClient(client);
             if (serverUrl == null || serverUrl.isBlank()) {

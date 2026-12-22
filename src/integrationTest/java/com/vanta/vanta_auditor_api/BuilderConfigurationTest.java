@@ -3,6 +3,7 @@ package com.vanta.vanta_auditor_api;
 import com.vanta.vanta_auditor_api.utils.Blob;
 import com.vanta.vanta_auditor_api.utils.HTTPClient;
 import com.vanta.vanta_auditor_api.utils.Helpers;
+import com.vanta.vanta_auditor_api.utils.SpeakeasyHTTPClient;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.function.ThrowingConsumer;
 
@@ -26,6 +27,7 @@ import java.util.concurrent.TimeUnit;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class BuilderConfigurationTest {
@@ -80,6 +82,26 @@ class BuilderConfigurationTest {
 
         assertTrue(initialized.get(0).isDebugLoggingEnabled());
         assertFalse(initialized.get(1).isDebugLoggingEnabled());
+    }
+
+    @Test
+    void explicitlySuppliedTransportRetainsCallerControlOfDebugLogging() {
+        SpeakeasyHTTPClient transport = new SpeakeasyHTTPClient();
+        transport.enableDebugLogging(false);
+        List<HTTPClient> initialized = new ArrayList<>();
+        Vanta.Builder builder = Vanta.builder().client(transport)._hooks(hooks -> hooks.registerSdkInit(data -> {
+            initialized.add(data.client());
+            return data;
+        }));
+
+        builder.build();
+        builder.enableHTTPDebugLogging(true).build();
+
+        assertSame(transport, initialized.get(0));
+        assertFalse(initialized.get(0).isDebugLoggingEnabled());
+        assertTrue(initialized.get(1).isDebugLoggingEnabled());
+        transport.enableDebugLogging(true);
+        assertTrue(initialized.get(0).isDebugLoggingEnabled());
     }
 
     @Test

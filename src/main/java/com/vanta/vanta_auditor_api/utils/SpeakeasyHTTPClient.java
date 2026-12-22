@@ -53,6 +53,11 @@ public class SpeakeasyHTTPClient implements HTTPClient {
         this(HttpClient.newHttpClient());
     }
 
+    /** Creates a client with the same transport, body limit, and current debug setting. */
+    public SpeakeasyHTTPClient(SpeakeasyHTTPClient source) {
+        this(source.client, source.responseBodyLimit, source.localDebugEnabled);
+    }
+
     SpeakeasyHTTPClient(HttpClient client) {
         this(client, new ResponseBodyLimit(ResponseBodyLimit.DEFAULT_BYTES), null);
     }
@@ -71,11 +76,6 @@ public class SpeakeasyHTTPClient implements HTTPClient {
      */
     public SpeakeasyHTTPClient withMaxResponseBodyBytes(int maxBytes) {
         return new SpeakeasyHTTPClient(client, new ResponseBodyLimit(maxBytes), localDebugEnabled);
-    }
-
-    /** Returns a built-in client with the same transport, body limit, and current debug setting. */
-    public SpeakeasyHTTPClient copy() {
-        return new SpeakeasyHTTPClient(client, responseBodyLimit, localDebugEnabled);
     }
 
     private static final Set<String> STREAMING_MEDIA_TYPES =
