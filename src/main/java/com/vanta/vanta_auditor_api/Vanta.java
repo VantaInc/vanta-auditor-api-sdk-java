@@ -62,6 +62,8 @@ public class Vanta {
 
     /**
      * The Builder class allows the configuration of a new instance of the SDK.
+     * Each build captures the current settings. Custom HTTP clients and security sources
+     * are used by reference and may have state of their own.
      */
     public static class Builder {
 
@@ -188,9 +190,8 @@ public class Vanta {
         /**
          * Enables debug logging for HTTP requests and responses, including JSON body content.
          * <p>
-         * Convenience method that calls {@link HTTPClient#enableDebugLogging(boolean)}.
-         * {@link SpeakeasyHTTPClient} honors this setting. If you are using a custom HTTP client,
-         * it is up to the custom client to honor this setting.
+         * For the built-in client this sets the value for subsequent builds. For a custom
+         * HTTP client this calls {@link HTTPClient#enableDebugLogging(boolean)} on that instance.
          * </p>
          *
          * @param enabled Whether to enable debug logging.
@@ -221,20 +222,22 @@ public class Vanta {
          * @throws IllegalStateException if a custom client or init hook replaces the explicitly limited client.
          */
         public Vanta build() {
-            SDKConfiguration configuration = sdkConfiguration;
-            if (maxResponseBodyBytes != null) {
-                HTTPClient client = sdkConfiguration.client();
-                if (client.getClass() != SpeakeasyHTTPClient.class) {
-                    throw new IllegalStateException("maxResponseBodyBytes requires the built-in HTTP client");
-                }
-                configuration = sdkConfiguration.copyWithClient(
-                        ((SpeakeasyHTTPClient) client).withMaxResponseBodyBytes(maxResponseBodyBytes));
+            HTTPClient client = sdkConfiguration.client();
+            if (client.getClass() == SpeakeasyHTTPClient.class) {
+                SpeakeasyHTTPClient builtInClient = (SpeakeasyHTTPClient) client;
+                client = maxResponseBodyBytes == null
+                        ? builtInClient.copy()
+                        : builtInClient.withMaxResponseBodyBytes(maxResponseBodyBytes);
+            } else if (maxResponseBodyBytes != null) {
+                throw new IllegalStateException("maxResponseBodyBytes requires the built-in HTTP client");
             }
+            SDKConfiguration configuration = sdkConfiguration.copyWithClient(client);
             if (serverUrl == null || serverUrl.isBlank()) {
-                serverUrl = SERVERS[0];
                 configuration.setServerIdx(0);
+                configuration.setServerUrl(SERVERS[0]);
+            } else {
+                configuration.setServerUrl(serverUrl);
             }
-            configuration.setServerUrl(serverUrl);
             return new Vanta(configuration, maxResponseBodyBytes != null);
         }
     }

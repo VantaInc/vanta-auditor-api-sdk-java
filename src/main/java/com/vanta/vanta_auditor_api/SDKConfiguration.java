@@ -53,6 +53,9 @@ public class SDKConfiguration implements Cloneable {
         try {
             SDKConfiguration copy = (SDKConfiguration) super.clone();
             copy.setClient(client);
+            copy._hooks = new Hooks(_hooks);
+            copy._asyncHooks = new AsyncHooks(_asyncHooks);
+            copy.retryScheduler = Executors.newSingleThreadScheduledExecutor();
             return copy;
         } catch (CloneNotSupportedException e) {
             throw new AssertionError(e);
