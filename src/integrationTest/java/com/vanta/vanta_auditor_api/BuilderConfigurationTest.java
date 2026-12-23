@@ -1,6 +1,6 @@
 package com.vanta.vanta_auditor_api;
 
-import com.vanta.vanta_auditor_api.models.operations.ListAuditsResponse;
+import com.vanta.vanta_auditor_api.models.operations.async.ListAuditsResponse;
 import com.vanta.vanta_auditor_api.utils.Blob;
 import com.vanta.vanta_auditor_api.utils.HTTPClient;
 import com.vanta.vanta_auditor_api.utils.Helpers;
