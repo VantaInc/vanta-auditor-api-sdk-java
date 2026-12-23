@@ -1,5 +1,6 @@
 package com.vanta.vanta_auditor_api;
 
+import com.vanta.vanta_auditor_api.models.operations.ListAuditsResponse;
 import com.vanta.vanta_auditor_api.utils.Blob;
 import com.vanta.vanta_auditor_api.utils.HTTPClient;
 import com.vanta.vanta_auditor_api.utils.Helpers;
@@ -43,6 +44,36 @@ class BuilderConfigurationTest {
     void asyncClientsKeepTheirOwnRequestSettings() throws Throwable {
         assertRequestIsolation(client -> assertEquals(200,
                 client.async().audits().list().call().get(5, TimeUnit.SECONDS).statusCode()));
+    }
+
+    @Test
+    void overlappingAsyncRequestsKeepTheirOwnClientSettings() throws Exception {
+        CompletableFuture<Void> releaseFirstResponse = new CompletableFuture<>();
+        RequestRecorder firstTransport = new RequestRecorder(releaseFirstResponse);
+        RequestRecorder secondTransport = new RequestRecorder();
+        Vanta.Builder builder = Vanta.builder();
+        Vanta first = builder
+                .serverURL("https://first.invalid/v1")
+                .bearerAuth("fixture-first")
+                .client(firstTransport)
+                .timeout(Duration.ofSeconds(2))
+                .build();
+        Vanta second = builder
+                .serverURL("https://second.invalid/v1")
+                .bearerAuth("fixture-second")
+                .client(secondTransport)
+                .timeout(Duration.ofSeconds(3))
+                .build();
+
+        CompletableFuture<ListAuditsResponse> firstResponse = first.async().audits().list().call();
+        firstTransport.requestReceived.get(5, TimeUnit.SECONDS);
+        assertEquals(200, second.async().audits().list().call().get(5, TimeUnit.SECONDS).statusCode());
+        assertFalse(firstResponse.isDone(), "First request should still be in flight");
+        releaseFirstResponse.complete(null);
+        assertEquals(200, firstResponse.get(5, TimeUnit.SECONDS).statusCode());
+
+        firstTransport.assertRequest("https://first.invalid/v1/audits", "fixture-first", Duration.ofSeconds(2));
+        secondTransport.assertRequest("https://second.invalid/v1/audits", "fixture-second", Duration.ofSeconds(3));
     }
 
     private static void assertRequestIsolation(ThrowingConsumer<Vanta> call) throws Throwable {
@@ -119,21 +150,31 @@ class BuilderConfigurationTest {
     }
 
     private static final class RequestRecorder implements HTTPClient {
-        private HttpRequest request;
+        private final CompletableFuture<HttpRequest> requestReceived = new CompletableFuture<>();
+        private final CompletableFuture<Void> responseReady;
+
+        private RequestRecorder() {
+            this(CompletableFuture.completedFuture(null));
+        }
+
+        private RequestRecorder(CompletableFuture<Void> responseReady) {
+            this.responseReady = responseReady;
+        }
 
         @Override
         public HttpResponse<InputStream> send(HttpRequest request) {
-            this.request = request;
+            requestReceived.complete(request);
             return new AuditListResponse<>(request, new ByteArrayInputStream(AUDIT_LIST));
         }
 
         @Override
         public CompletableFuture<HttpResponse<Blob>> sendAsync(HttpRequest request) {
-            this.request = request;
-            return CompletableFuture.completedFuture(new AuditListResponse<>(request, Blob.from(AUDIT_LIST)));
+            requestReceived.complete(request);
+            return responseReady.thenApply(ignored -> new AuditListResponse<>(request, Blob.from(AUDIT_LIST)));
         }
 
         private void assertRequest(String url, String token, Duration timeout) {
+            HttpRequest request = requestReceived.getNow(null);
             assertNotNull(request, "Expected the client's configured transport to receive the request");
             URI expected = URI.create(url);
             assertEquals(expected.getScheme(), request.uri().getScheme());
