@@ -14,4 +14,7 @@ testing {
     }
 }
 
-check.dependsOn testing.suites.integrationTest
+// Speakeasy runs `gradle build -x test` before SDK customizations are applied.
+if (!gradle.startParameter.excludedTaskNames.contains('test')) {
+    check.dependsOn testing.suites.integrationTest
+}

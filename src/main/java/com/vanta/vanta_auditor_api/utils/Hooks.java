@@ -50,6 +50,14 @@ public class Hooks implements BeforeRequest, AfterSuccess, AfterError, SdkInit {
     public Hooks() {
     }
 
+    /** Creates a registry with the source's current hooks in registration order. */
+    public Hooks(Hooks source) {
+        beforeRequestHooks.addAll(source.beforeRequestHooks);
+        afterSuccessHooks.addAll(source.afterSuccessHooks);
+        afterErrorHooks.addAll(source.afterErrorHooks);
+        SdkInitHooks.addAll(source.SdkInitHooks);
+    }
+
     /**
      * Registers a {@link BeforeRequest} hook to be applied in order of
      * registration. The result of the first BeforeRequest hook will be passed to

@@ -44,6 +44,13 @@ public class AsyncHooks implements BeforeRequest, AfterSuccess, AfterError {
     public AsyncHooks() {
     }
 
+    /** Creates a registry with the source's current hooks in registration order. */
+    public AsyncHooks(AsyncHooks source) {
+        beforeRequestHooks.addAll(source.beforeRequestHooks);
+        afterSuccessHooks.addAll(source.afterSuccessHooks);
+        afterErrorHooks.addAll(source.afterErrorHooks);
+    }
+
     /**
      * Registers an async before-request hook. Hooks are chained in registration order.
      *
