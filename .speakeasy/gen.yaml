@@ -25,13 +25,13 @@ generation:
   requestBodyFieldName: ""
   versioningStrategy: automatic
   persistentEdits:
-    enabled: true
+    enabled: "true"
   tests:
     generateTests: true
     generateNewTests: false
     skipResponseBodyAssertions: false
 java:
-  version: 0.9.3
+  version: 0.9.4
   additionalDependencies: []
   additionalPlugins: []
   artifactID: vanta-auditor-api
